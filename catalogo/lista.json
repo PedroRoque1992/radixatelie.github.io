@@ -352,19 +352,6 @@
   "premium": false
  },
  {
-  "id": "moldura-neve",
-  "titulo": "Moldura de inverno",
-  "desc": "Pinheiros altos, lua e um lobo uivando em volta da foto.",
-  "cat": "Presentes",
-  "vista": [
-   -0.3,
-   0.08
-  ],
-  "3d": true,
-  "anim": false,
-  "premium": false
- },
- {
   "id": "moldura-neve-escura",
   "titulo": "Moldura de inverno noturna",
   "desc": "Fundo preto, pinheiros e lobo em branco, lua cheia.",
