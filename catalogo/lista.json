@@ -1,0 +1,394 @@
+[
+ {
+  "id": "beijo",
+  "titulo": "Beijo abridor de latinha",
+  "desc": "Chaveiro para quem tem unha comprida: a borda fina de baixo entra sob o anel da lata e levanta.",
+  "cat": "Mimos",
+  "vista": [
+   0.0,
+   1.45
+  ],
+  "3d": true,
+  "anim": false,
+  "premium": false
+ },
+ {
+  "id": "pinceis",
+  "titulo": "Porta-pincéis raízes",
+  "desc": "Raízes descendo pelo copo, para pincéis de maquiagem ou escovas.",
+  "cat": "Estética",
+  "vista": [
+   -0.4,
+   0.5
+  ],
+  "3d": true,
+  "anim": false,
+  "premium": true
+ },
+ {
+  "id": "espelho",
+  "titulo": "Espelho leque art déco",
+  "desc": "Espelho de bolso que abre em leque, com raios de sol em relevo.",
+  "cat": "Estética",
+  "vista": [
+   -0.25,
+   0.75
+  ],
+  "3d": true,
+  "anim": false,
+  "premium": false
+ },
+ {
+  "id": "pente",
+  "titulo": "Pente de barba art déco",
+  "desc": "Dentes finos para a barba e largos para o cabelo, com a marca da barbearia.",
+  "cat": "Barbearia",
+  "vista": [
+   -0.2,
+   0.9
+  ],
+  "3d": true,
+  "anim": false,
+  "premium": false
+ },
+ {
+  "id": "barbear",
+  "titulo": "Suporte de barbear",
+  "desc": "Arco art déco que guarda o pincel e o aparelho pendurados, secando.",
+  "cat": "Barbearia",
+  "vista": [
+   -0.45,
+   0.22
+  ],
+  "3d": true,
+  "anim": false,
+  "premium": false
+ },
+ {
+  "id": "nfc",
+  "titulo": "Display NFC + QR",
+  "desc": "O cliente aproxima o celular ou aponta a câmera: abre Instagram, avaliação ou cardápio.",
+  "cat": "Negócios",
+  "vista": [
+   -0.4,
+   0.2
+  ],
+  "3d": true,
+  "anim": false,
+  "premium": false
+ },
+ {
+  "id": "joias",
+  "titulo": "Porta-joias facetado",
+  "desc": "Bandeja lapidada para anéis, brincos e correntes.",
+  "cat": "Casa",
+  "vista": [
+   -0.3,
+   0.8
+  ],
+  "3d": true,
+  "anim": false,
+  "premium": false
+ },
+ {
+  "id": "contador",
+  "titulo": "Contador de repetições",
+  "desc": "Para a academia: marca séries e repetições girando os anéis.",
+  "cat": "Academia",
+  "vista": [
+   -0.3,
+   0.7
+  ],
+  "3d": true,
+  "anim": false,
+  "premium": false
+ },
+ {
+  "id": "medalha",
+  "titulo": "Medalha de desafio",
+  "desc": "Medalha fina com louros, texto em arco e fita de tecido.",
+  "cat": "Academia",
+  "vista": [
+   -0.15,
+   0.75
+  ],
+  "3d": true,
+  "anim": false,
+  "premium": false
+ },
+ {
+  "id": "medalha-meta",
+  "titulo": "Medalha meta atingida",
+  "desc": "Versão comercial para premiar equipes de vendas.",
+  "cat": "Empresas",
+  "vista": [
+   -0.15,
+   0.75
+  ],
+  "3d": true,
+  "anim": false,
+  "premium": false
+ },
+ {
+  "id": "kettlebell",
+  "titulo": "Porta-canetas kettlebell",
+  "desc": "Porta-canetas em forma de kettlebell, com a marca da academia.",
+  "cat": "Academia",
+  "vista": [
+   -0.3,
+   0.5
+  ],
+  "3d": true,
+  "anim": false,
+  "premium": true
+ },
+ {
+  "id": "recorde",
+  "titulo": "Troféu de recorde",
+  "desc": "Barra com anilhas e o recorde pessoal gravado na base.",
+  "cat": "Academia",
+  "vista": [
+   -0.5,
+   0.3
+  ],
+  "3d": true,
+  "anim": false,
+  "premium": false
+ },
+ {
+  "id": "placa-cargo",
+  "titulo": "Placa nome e cargo",
+  "desc": "A chuva de 0 e 1 é o próprio nome escrito em binário, 8 bits por letra.",
+  "cat": "Empresas",
+  "vista": [
+   -0.35,
+   0.18
+  ],
+  "3d": true,
+  "anim": false,
+  "premium": false
+ },
+ {
+  "id": "ponte",
+  "titulo": "Ponte Hercílio Luz",
+  "desc": "O cartão-postal de Florianópolis em miniatura.",
+  "cat": "Florianópolis",
+  "vista": [
+   -0.4,
+   0.4
+  ],
+  "3d": true,
+  "anim": false,
+  "premium": true
+ },
+ {
+  "id": "hex",
+  "titulo": "Organizador hexagonal",
+  "desc": "Módulos que se encaixam para canetas e objetos de mesa.",
+  "cat": "Escritório",
+  "vista": [
+   -0.3,
+   0.6
+  ],
+  "3d": true,
+  "anim": false,
+  "premium": true
+ },
+ {
+  "id": "calendario-ima",
+  "titulo": "Calendário magnético de roda",
+  "desc": "Gruda na lateral da geladeira ou do armário. Uma alavanca avança o dia, a outra o mês; com NFC.",
+  "cat": "Empresas",
+  "vista": [
+   -0.45,
+   0.2
+  ],
+  "3d": true,
+  "anim": false,
+  "premium": false
+ },
+ {
+  "id": "calendario-mesa",
+  "titulo": "Calendário de mesa com manivela",
+  "desc": "Cada volta da manivela avança um dia e trava sozinha (cruz de malta). Outra manivela troca o mês.",
+  "cat": "Empresas",
+  "vista": [
+   -0.5,
+   0.15
+  ],
+  "3d": true,
+  "anim": false,
+  "premium": false
+ },
+ {
+  "id": "engrenagens",
+  "titulo": "Engrenagens",
+  "desc": "Peça de mesa que gira: as engrenagens movem umas às outras.",
+  "cat": "Brindes",
+  "vista": [
+   -0.3,
+   0.85
+  ],
+  "3d": true,
+  "anim": true,
+  "premium": true
+ },
+ {
+  "id": "ilha",
+  "titulo": "Ilha de Santa Catarina",
+  "desc": "Contorno e relevo reais da ilha, em curvas de nível de 40 m.",
+  "cat": "Florianópolis",
+  "vista": [
+   -0.15,
+   0.85
+  ],
+  "3d": true,
+  "anim": false,
+  "premium": false,
+  "credito": "Contorno © OpenStreetMap (ODbL). Relevo: SRTM, via AWS Terrain Tiles."
+ },
+ {
+  "id": "vaso",
+  "titulo": "Vaso torcido",
+  "desc": "Vaso de linhas torcidas, para flores secas.",
+  "cat": "Casa",
+  "vista": [
+   -0.3,
+   0.3
+  ],
+  "3d": true,
+  "anim": false,
+  "premium": true
+ },
+ {
+  "id": "yggdrasil",
+  "titulo": "Porta-vela Yggdrasil",
+  "desc": "A árvore da vida em volta de uma vela de LED que tremula, ligada no USB. Sem fogo.",
+  "cat": "Casa",
+  "vista": [
+   -0.3,
+   0.3
+  ],
+  "3d": true,
+  "anim": false,
+  "premium": false
+ },
+ {
+  "id": "caixa",
+  "titulo": "Caixa quebra-cabeça",
+  "desc": "A tampa só abre na ordem certa. Dentro, o presente.",
+  "cat": "Presentes",
+  "vista": [
+   -0.45,
+   0.95
+  ],
+  "3d": true,
+  "anim": true,
+  "premium": true
+ },
+ {
+  "id": "voz",
+  "titulo": "Onda de voz",
+  "desc": "A forma da sua frase gravada, como onda de áudio.",
+  "cat": "Presentes",
+  "vista": [
+   -0.3,
+   0.3
+  ],
+  "3d": true,
+  "anim": false,
+  "premium": false
+ },
+ {
+  "id": "nomes",
+  "titulo": "Nomes cruzados",
+  "desc": "De um lado se lê um nome, do outro, o outro.",
+  "cat": "Presentes",
+  "vista": [
+   -0.5,
+   0.2
+  ],
+  "3d": true,
+  "anim": false,
+  "premium": false
+ },
+ {
+  "id": "foto",
+  "titulo": "Luminária litofania",
+  "desc": "Sua foto aparece quando a luz acende. LED branco quente embutido atrás, ligado no USB.",
+  "cat": "Presentes",
+  "vista": [
+   -0.45,
+   0.18
+  ],
+  "3d": true,
+  "anim": false,
+  "premium": false
+ },
+ {
+  "id": "placa-porta",
+  "titulo": "Placa de porta",
+  "desc": "Placa com nome para porta de quarto ou sala.",
+  "cat": "Casa",
+  "vista": [
+   -0.3,
+   0.3
+  ],
+  "3d": true,
+  "anim": false,
+  "premium": false
+ },
+ {
+  "id": "moldura-ygg",
+  "titulo": "Moldura Yggdrasil iluminada",
+  "desc": "Quadro preto com a árvore da vida em branco, acesa por trás em LED, ao lado da foto.",
+  "cat": "Presentes",
+  "vista": [
+   -0.25,
+   0.08
+  ],
+  "3d": true,
+  "anim": false,
+  "premium": false
+ },
+ {
+  "id": "moldura-neve",
+  "titulo": "Moldura de inverno",
+  "desc": "Pinheiros altos, lua e um lobo uivando em volta da foto.",
+  "cat": "Presentes",
+  "vista": [
+   -0.3,
+   0.08
+  ],
+  "3d": true,
+  "anim": false,
+  "premium": false
+ },
+ {
+  "id": "moldura-neve-escura",
+  "titulo": "Moldura de inverno noturna",
+  "desc": "Fundo preto, pinheiros e lobo em branco, lua cheia.",
+  "cat": "Presentes",
+  "vista": [
+   -0.3,
+   0.08
+  ],
+  "3d": true,
+  "anim": false,
+  "premium": false
+ },
+ {
+  "id": "axolote",
+  "titulo": "Axolote articulado",
+  "desc": "Articulado, se mexe inteiro. 17 cm.",
+  "cat": "Presentes",
+  "vista": [
+   -0.9,
+   0.8
+  ],
+  "3d": true,
+  "anim": false,
+  "premium": true,
+  "credito": "Modelo \"Articulated Axolotl (Reinforced)\" de EllisCustomCrafts, remix de \"Articulated Axolotl\" de Titan3DPrintingAU (MakerWorld, modelo 131351). Licença CC BY."
+ }
+]

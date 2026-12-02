@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catálogo de moldes | Radix Ateliê</title>
+<meta name="description" content="Moldes da Radix Ateliê para ver em 3D: gire, aproxime e veja as peças que se mexem. Cada um pode levar a sua marca, nome e cores.">
+<meta name="theme-color" content="#F7F3EA">
+<link rel="icon" href="img/icone-32.png" sizes="32x32">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+  .filtros{display:flex;flex-wrap:wrap;gap:10px;margin:28px 0 8px}
+  .filtros button{font:500 .88rem/1 var(--sans);padding:11px 16px;border-radius:999px;border:1px solid var(--linha);background:none;color:var(--texto-fraco);cursor:pointer}
+  .filtros button[aria-pressed="true"]{background:var(--ouro);border-color:var(--ouro);color:#000}
+  .grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px;margin:26px 0 90px}
+  .molde{all:unset;cursor:pointer;display:flex;flex-direction:column;border:1px solid var(--linha);border-radius:14px;overflow:hidden;background:#FFFDF8;transition:border-color .2s}
+  .molde:hover,.molde:focus-visible{border-color:var(--destaque)}
+  .molde .img{aspect-ratio:1;padding:14px;overflow:hidden;background:radial-gradient(circle at 50% 40%,#ffffff 0,#ecebe7 80%)}
+  .molde img{width:100%;height:100%;object-fit:contain}
+  .molde .txt{padding:4px 16px 18px}
+  .molde h3{font-size:1.02rem;margin:0 0 .3em}
+  .molde p{font-size:.86rem;line-height:1.5;color:var(--texto-fraco)}
+  .molde .cat{font-size:.74rem;color:var(--destaque);margin-bottom:.35em}
+  .molde .mexe{font-size:.74rem;color:var(--destaque)}
+  #carregando[hidden]{display:none}
+  dialog{margin:auto;border:0;padding:0;background:var(--fundo);color:var(--texto);width:min(980px,96vw);max-height:94vh;border-radius:16px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+  dialog::backdrop{background:rgba(26,24,20,.6)}
+  .visor{display:grid;grid-template-columns:1.35fr 1fr}
+  #palco{position:relative;aspect-ratio:1;background:radial-gradient(circle at 50% 40%,#ffffff 0,#ecebe7 78%);touch-action:none;cursor:grab}
+  #palco canvas{width:100%;height:100%;display:block}
+  #carregando{position:absolute;inset:0;display:grid;place-items:center;color:#6b6760;font-size:.9rem}
+  .info{padding:34px 30px}
+  .info h2{font-size:1.6rem;margin-bottom:.4em}
+  .info .dica{font-size:.84rem;color:var(--texto-fraco);margin-top:1.4em}
+  .info .acoes{margin-top:26px}
+  .credito{font-size:.72rem;line-height:1.45;color:var(--texto-fraco);padding:8px 14px 10px;max-width:none}
+  .molde .credito{padding:6px 0 0}
+  .fechar{position:absolute;top:12px;right:12px;width:40px;height:40px;border-radius:50%;border:1px solid var(--linha);background:var(--fundo);color:var(--tinta);font-size:1.2rem;cursor:pointer;z-index:2}
+  .anim[aria-pressed="true"]{background:linear-gradient(135deg,#FF6FA5,#9B5CFF,#3FB6FF);color:#fff;border-color:transparent}
+  .nota-prem{font-size:12px;opacity:.7;margin:6px 0 0}
+  .anim{margin-top:14px;margin-right:8px;font:500 .86rem/1 var(--sans);padding:11px 16px;border-radius:999px;border:1px solid var(--linha);background:none;color:var(--tinta);cursor:pointer}
+  @media (max-width:760px){.visor{grid-template-columns:1fr}.info{padding:22px 20px 26px}}
+</style>
+</head>
+<body>
+
+<header class="topo">
+  <a class="nome" href="index.html">RADIX ATELIÊ</a>
+  <button class="menu" type="button" aria-expanded="false" aria-controls="navegacao">Menu</button>
+  <nav id="navegacao" aria-label="Páginas">
+    <a href="index.html">Início</a>
+    <a href="pecas.html">Peças</a>
+    <a href="catalogo.html" aria-current="page">Catálogo</a>
+    <a href="como-funciona.html">Como funciona</a>
+    <a href="a-marca.html">A marca</a>
+  </nav>
+</header>
+
+<main>
+<section class="trecho cabeca-pagina">
+  <div class="fio" aria-hidden="true"><svg><path d=""/></svg></div>
+  <div class="conteudo">
+    <h1>Catálogo de moldes</h1>
+    <p>Toque em uma peça para ver em 3D: gire, aproxime e veja as que se mexem. Todas podem levar a sua marca, o seu nome e as suas cores.</p>
+    <div class="filtros" id="filtros" role="group" aria-label="Filtrar por categoria"></div>
+    <div class="grade" id="grade"></div>
+  </div>
+</section>
+</main>
+
+<dialog id="janela" aria-labelledby="j-titulo">
+  <button class="fechar" type="button" id="fechar" aria-label="Fechar">×</button>
+  <div class="visor">
+    <div><div id="palco"><div id="carregando">Carregando a peça…</div></div><p class="credito" id="j-cred" hidden></p></div>
+    <div class="info">
+      <div class="cat" id="j-cat" style="color:var(--destaque);font-size:.8rem"></div>
+      <h2 id="j-titulo"></h2>
+      <p id="j-desc"></p>
+      <button class="anim" type="button" id="j-anim" hidden>Pausar o movimento</button>
+      <button class="anim" type="button" id="j-prem" aria-pressed="false" hidden>Ver em cor premium (degradê)</button>
+      <p class="nota-prem" id="j-prem-nota" hidden>Cor premium tem valor diferenciado.</p>
+      <p class="dica">Arraste para girar. Use dois dedos ou a roda do mouse para aproximar.</p>
+      <div class="acoes"><a class="botao cheio" id="j-zap" href="#" target="_blank" rel="noopener">Quero essa peça</a></div>
+    </div>
+  </div>
+</dialog>
+
+<footer class="rodape">
+  <div class="grade">
+    <div>
+      <img src="img/simbolo.webp" alt="" width="56">
+      <p>Radix Ateliê<br>Impressão 3D personalizada, do primeiro desenho à peça pronta.</p>
+    </div>
+    <div>
+      <h4>Fale com a gente</h4>
+      <ul>
+        <li><a data-whatsapp href="#contato">WhatsApp <span data-whatsapp-texto>(48) 99146-0228</span></a></li>
+        <li><a href="https://www.instagram.com/radix.atelie/" target="_blank" rel="noopener">Instagram @radix.atelie</a></li>
+        <li>Florianópolis, SC. Enviamos para todo o Brasil.</li>
+      </ul>
+    </div>
+    <div>
+      <h4>Políticas</h4>
+      <ul>
+        <li><a href="politicas.html#trocas">Trocas e devoluções</a></li>
+        <li><a href="politicas.html#entrega">Entrega e frete</a></li>
+        <li><a href="politicas.html#privacidade">Privacidade</a></li>
+        <li><a href="politicas.html#imagens">Uso de imagens</a></li>
+        <li><a href="politicas.html#projetos">Projetos e arquivos</a></li>
+      </ul>
+    </div>
+  </div>
+  <p class="legal">Radix Ateliê · CNPJ 46.873.962/0001-56 · Florianópolis, SC · © 2026</p>
+</footer>
+<script src="site.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const WHATSAPP = '5548991460228';
+const $ = id => document.getElementById(id);
+let LISTA = [], filtro = 'Todas';
+
+fetch('catalogo/lista.json').then(r => r.json()).then(l => { LISTA = l; montaFiltros(); montaGrade(); abreDoEndereco(); });
+
+function montaFiltros() {
+  const cats = ['Todas', ...new Set(LISTA.map(i => i.cat))];
+  $('filtros').innerHTML = '';
+  cats.forEach(c => {
+    const b = document.createElement('button'); b.type = 'button'; b.textContent = c;
+    b.setAttribute('aria-pressed', c === filtro);
+    b.onclick = () => { filtro = c; montaFiltros(); montaGrade(); };
+    $('filtros').append(b);
+  });
+}
+function montaGrade() {
+  const g = $('grade'); g.innerHTML = '';
+  LISTA.filter(i => filtro === 'Todas' || i.cat === filtro).forEach(i => {
+    const b = document.createElement('button'); b.className = 'molde'; b.type = 'button';
+    b.innerHTML = `<div class="img"><img src="catalogo/img/${i.id}.webp" alt="" loading="lazy"></div>
+      <div class="txt"><div class="cat">${i.cat}</div><h3>${i.titulo}</h3><p>${i.desc}</p>${i.anim ? '<div class="mexe">Tem partes que se mexem</div>' : ''}${i.credito ? `<p class="credito">${i.credito}</p>` : ''}</div>`;
+    b.onclick = () => abre(i);
+    g.append(b);
+  });
+}
+function abreDoEndereco() { const id = location.hash.slice(1); const i = LISTA.find(x => x.id === id); if (i) abre(i); }
+
+// ---------------- visualizador 3D ----------------
+const T = THREE, linear = h => new T.Color(h).convertSRGBToLinear();
+const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const renderer = new T.WebGLRenderer({ antialias: true, alpha: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.outputEncoding = T.sRGBEncoding;
+const cena = new T.Scene(), camera = new T.PerspectiveCamera(30, 1, 1, 5000);
+cena.add(new T.HemisphereLight(0xfff4dd, 0x201a10, 0.85));
+const sol = new T.DirectionalLight(0xffffff, 0.9); sol.position.set(-40, 60, 90); cena.add(sol);
+const contra = new T.DirectionalLight(0xD3AE41, 0.3); contra.position.set(50, -30, -60); cena.add(contra);
+const giro = new T.Group(); cena.add(giro);
+let atual = null, malhas = [], cores0 = [], ZZ = [0, 1], premium = false, animados = [], tocando = true, dist = 100, distMin = 40, distMax = 600, alvoY = 0, alvoX = 0.3, parado = 0, rodando = false;
+
+async function carrega(id) {
+  const [meta, bin] = await Promise.all([fetch(`catalogo/m/${id}.json`).then(r => r.json()), fetch(`catalogo/m/${id}.bin`).then(r => r.arrayBuffer())]);
+  const peca = new T.Group(); animados = []; malhas = []; cores0 = [];
+  meta.partes.forEach(p => {
+    const vq = new Int16Array(bin, p.ov, p.nv * 3), pos = new Float32Array(p.nv * 3);
+    for (let k = 0; k < pos.length; k++) pos[k] = vq[k] / 100;
+    const idx = p.i32 ? new Uint32Array(bin, p.oi, p.ni) : new Uint16Array(bin, p.oi, p.ni);
+    let g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(pos, 3)); g.setIndex(new T.BufferAttribute(idx, 1));
+    if (!p.liso) g = g.toNonIndexed();
+    g.computeVertexNormals();
+    const mesh = new T.Mesh(g, new T.MeshStandardMaterial({ color: linear(p.cor), roughness: 0.45, metalness: 0.02, side: T.DoubleSide }));
+    malhas.push(mesh); cores0.push(p.cor);
+    if (p.anim) {
+      const piv = new T.Group(), c = p.anim.centro || [0, 0, 0];
+      piv.position.set(...c); mesh.position.set(-c[0], -c[1], -c[2]); piv.add(mesh); peca.add(piv);
+      animados.push({ piv, a: p.anim, base: piv.position.clone() });
+    } else peca.add(mesh);
+  });
+  const caixa = new T.Box3().setFromObject(peca), centro = caixa.getCenter(new T.Vector3()), raio = caixa.getSize(new T.Vector3()).length() / 2;
+  ZZ = [caixa.min.z, caixa.max.z];
+  peca.position.sub(centro);
+  const sup = new T.Group(); sup.add(peca); sup.rotation.x = -Math.PI / 2;      // modelos em z para cima
+  dist = raio * 3.9; distMin = raio * 1.4; distMax = raio * 6;
+  camera.position.set(0, 0, dist);
+  return sup;
+}
+async function abre(i) {
+  $('j-titulo').textContent = i.titulo; $('j-desc').textContent = i.desc; $('j-cat').textContent = i.cat;
+  $('j-zap').href = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(`Oi, Pedro! Vi no catálogo a peça "${i.titulo}" e quero saber mais.`);
+  $('j-cred').hidden = !i.credito; $('j-cred').textContent = i.credito || '';
+  $('j-anim').hidden = !i.anim; tocando = true; $('j-anim').textContent = 'Pausar o movimento';
+  history.replaceState(null, '', '#' + i.id);
+  $('janela').showModal();
+  const palco = $('palco'); if (!renderer.domElement.parentNode) palco.prepend(renderer.domElement);
+  $('carregando').hidden = false;
+  if (atual) { giro.remove(atual); atual = null; }
+  if (!i['3d']) { $('carregando').textContent = 'Prévia 3D em breve.'; return; }
+  $('carregando').textContent = 'Carregando a peça…';
+  atual = await carrega(i.id); giro.add(atual); $('carregando').hidden = true; premium = false; aplicaPremium(); $('j-prem').hidden = $('j-prem-nota').hidden = !i.premium;
+  [alvoY, alvoX] = i.vista || [0, 0.3]; giro.rotation.set(alvoX, alvoY, 0); parado = 0;
+  tamanho(); if (!rodando) { rodando = true; quadro(); }
+}
+$('fechar').onclick = () => $('janela').close();
+const DEGRADE = ['#FF6FA5', '#9B5CFF', '#3FB6FF'];
+function aplicaPremium() {
+  malhas.forEach((mesh, i) => {
+    const m = mesh.material;
+    if (!premium) { m.vertexColors = false; m.color.copy(linear(cores0[i])); m.needsUpdate = true; return; }
+    const pos = mesh.geometry.attributes.position, cor = new Float32Array(pos.count * 3), st = DEGRADE.map(linear), c = new T.Color();
+    for (let k = 0; k < pos.count; k++) {
+      const t = Math.min(1, Math.max(0, (pos.getZ(k) - ZZ[0]) / Math.max(1e-6, ZZ[1] - ZZ[0]))) * 2, a = Math.min(1, Math.floor(t));
+      c.copy(st[a]).lerp(st[a + 1], t - a); cor.set([c.r, c.g, c.b], 3 * k);
+    }
+    mesh.geometry.setAttribute('color', new T.BufferAttribute(cor, 3)); m.color.set(0xffffff); m.vertexColors = true; m.needsUpdate = true;
+  });
+  $('j-prem').setAttribute('aria-pressed', premium); $('j-prem').textContent = premium ? 'Voltar às cores do modelo' : 'Ver em cor premium (degradê)';
+}
+$('j-prem').onclick = () => { premium = !premium; aplicaPremium(); };
+$('janela').addEventListener('close', () => history.replaceState(null, '', location.pathname));
+$('j-anim').onclick = () => { tocando = !tocando; $('j-anim').textContent = tocando ? 'Pausar o movimento' : 'Mostrar o movimento'; };
+
+const palco = $('palco'); let arrastando = false, px = 0, py = 0; const toques = new Map(); let pinca0 = 0, dist0 = 0;
+palco.addEventListener('pointerdown', e => { toques.set(e.pointerId, [e.clientX, e.clientY]); palco.setPointerCapture(e.pointerId);
+  if (toques.size === 1) { arrastando = true; px = e.clientX; py = e.clientY; }
+  if (toques.size === 2) { const [a, b] = [...toques.values()]; pinca0 = Math.hypot(a[0] - b[0], a[1] - b[1]); dist0 = dist; arrastando = false; } });
+palco.addEventListener('pointermove', e => { if (!toques.has(e.pointerId)) return; toques.set(e.pointerId, [e.clientX, e.clientY]); parado = 0;
+  if (toques.size === 2) { const [a, b] = [...toques.values()]; dist = Math.max(distMin, Math.min(distMax, dist0 * pinca0 / Math.max(1, Math.hypot(a[0] - b[0], a[1] - b[1])))); return; }
+  if (!arrastando) return; alvoY += (e.clientX - px) * 0.012; alvoX = Math.max(-1.5, Math.min(1.5, alvoX + (e.clientY - py) * 0.008)); px = e.clientX; py = e.clientY; });
+const solta = e => { toques.delete(e.pointerId); arrastando = false; };
+palco.addEventListener('pointerup', solta); palco.addEventListener('pointercancel', solta);
+palco.addEventListener('wheel', e => { e.preventDefault(); dist = Math.max(distMin, Math.min(distMax, dist * (1 + e.deltaY * 0.001))); parado = 0; }, { passive: false });
+function tamanho() { const w = palco.clientWidth, h = palco.clientHeight; if (!w) return; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); }
+new ResizeObserver(tamanho).observe(palco);
+let t0 = performance.now(), tAnim = 0;
+function quadro() {
+  const agora = performance.now(), dt = Math.min(0.05, (agora - t0) / 1000); t0 = agora;
+  if ($('janela').open) {
+    parado++;
+    if (!arrastando && !calmo && parado > 150) alvoY += 0.004;
+    giro.rotation.y += (alvoY - giro.rotation.y) * 0.12; giro.rotation.x += (alvoX - giro.rotation.x) * 0.12;
+    camera.position.z += (dist - camera.position.z) * 0.15;
+    if (tocando && !calmo) tAnim += dt;
+    animados.forEach(({ piv, a, base }) => {
+      if (a.tipo === 'gira') piv.setRotationFromAxisAngle(new T.Vector3(...a.eixo), a.vel * tAnim);
+      if (a.tipo === 'desliza') { const f = 0.5 - 0.5 * Math.cos(2 * Math.PI * tAnim / a.periodo); piv.position.set(base.x + a.vetor[0] * f, base.y + a.vetor[1] * f, base.z + a.vetor[2] * f); }
+    });
+    renderer.render(cena, camera);
+  }
+  requestAnimationFrame(quadro);
+}
+</script>
+</body>
+</html>
