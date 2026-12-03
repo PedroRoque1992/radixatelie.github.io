@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Indique e ganhe | Radix Ateliê</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Indique alguém para a Radix Ateliê e ganhe 15% em Pix, ou leve 15% de desconto no seu projeto.">
+<meta property="og:title" content="Indique e ganhe | Radix Ateliê">
+<meta property="og:description" content="Indicou, ganhou 15% em Pix. Ou leve 15% de desconto no seu projeto. Até 23/12.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="img/icone-32.png" sizes="32x32">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{--ouro:#D3AE41;--ouro-luz:#F3DA8A;--ouro-fundo:#6F5312;--marfim:#F7F3EA;--areia:#EBE1CC;--tinta:#1A1814}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--marfim);color:rgba(26,24,20,.86);font:400 1.0625rem/1.65 'Montserrat',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  :focus-visible{outline:2px solid var(--ouro-fundo);outline-offset:3px}
+  .topo{background:#000;color:var(--marfim);text-align:center;padding:48px 22px 64px;position:relative;overflow:hidden}
+  .topo:before{content:"";position:absolute;inset:-40% -20% auto;height:120%;background:radial-gradient(closest-side,rgba(111,83,18,.55),transparent);pointer-events:none}
+  .topo>*{position:relative}
+  .topo .marca{font:600 .95rem/1 'Cinzel',Georgia,serif;letter-spacing:.22em;color:var(--ouro);text-decoration:none}
+  .topo h1{font:700 clamp(2rem,7vw,3rem)/1.12 'Cinzel',Georgia,serif;margin:28px auto 10px;max-width:14em;color:var(--marfim)}
+  .topo .num{font:700 clamp(5rem,22vw,8.5rem)/1 'Cinzel',Georgia,serif;color:var(--ouro);margin:6px 0}
+  .topo p{max-width:30em;margin:0 auto;color:rgba(247,243,234,.82)}
+  .selo{display:inline-block;margin-top:22px;border:1px solid var(--ouro);color:var(--ouro);border-radius:999px;padding:6px 18px;font-weight:600;font-size:.92rem}
+  main{max-width:640px;margin:0 auto;padding:0 20px 56px}
+  section{margin-top:44px}
+  h2{font:700 1.45rem/1.25 'Cinzel',Georgia,serif;color:var(--ouro-fundo);text-align:center;margin-bottom:20px}
+  .passos{list-style:none;display:grid;gap:14px}
+  .passos li{display:grid;grid-template-columns:48px 1fr;gap:14px;align-items:start;background:#fff;border:1px solid rgba(111,83,18,.18);border-radius:18px;padding:16px}
+  .passos b{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:2px solid var(--ouro);color:var(--ouro-fundo);font:700 1.2rem 'Cinzel',serif}
+  .passos strong{display:block;color:var(--tinta)}
+  .exemplo{margin-top:14px;text-align:center;background:var(--areia);border-radius:18px;padding:16px}
+  .exemplo strong{color:var(--ouro-fundo)}
+  .cartao{background:#fff;border:1px solid rgba(111,83,18,.22);border-radius:22px;padding:22px;box-shadow:0 18px 40px -28px rgba(26,24,20,.35)}
+  .abas{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--areia);border-radius:999px;padding:5px;margin-bottom:20px}
+  .abas label{text-align:center;padding:10px 8px;border-radius:999px;cursor:pointer;font-weight:600;font-size:.95rem;color:rgba(26,24,20,.7)}
+  .abas input{position:absolute;opacity:0;pointer-events:none}
+  .abas input:checked+span{color:#000}
+  .abas label:has(input:checked){background:var(--ouro);color:#000}
+  .abas input:focus-visible+span{outline:2px solid var(--ouro-fundo);outline-offset:4px;border-radius:4px}
+  fieldset{border:0;display:grid;gap:14px}
+  legend{font:700 1.05rem 'Cinzel',serif;color:var(--ouro-fundo);margin-bottom:4px}
+  .campo label{display:block;font-weight:600;font-size:.92rem;margin-bottom:5px;color:var(--tinta)}
+  .campo input,.campo textarea{width:100%;font:inherit;padding:12px 14px;border:1px solid rgba(111,83,18,.35);border-radius:12px;background:var(--marfim)}
+  .campo textarea{min-height:84px;resize:vertical}
+  .campo input:focus,.campo textarea:focus{outline:2px solid var(--ouro);border-color:transparent}
+  .bloco{display:grid;gap:14px}
+  .bloco+.bloco{margin-top:18px;padding-top:18px;border-top:1px dashed rgba(111,83,18,.3)}
+  .ok{display:flex;gap:10px;align-items:flex-start;font-size:.92rem;margin-top:16px}
+  .ok input{margin-top:4px;width:18px;height:18px;accent-color:var(--ouro-fundo);flex:none}
+  .isca{position:absolute;left:-9999px}
+  button{width:100%;margin-top:20px;border:0;border-radius:999px;background:#000;color:var(--ouro);font:600 1.05rem 'Montserrat',sans-serif;padding:16px;cursor:pointer}
+  button:hover{color:var(--ouro-luz)}
+  button[disabled]{opacity:.6;cursor:wait}
+  .aviso{margin-top:14px;text-align:center;font-weight:600}
+  .feito{text-align:center}
+  .feito h3{font:700 1.5rem 'Cinzel',serif;color:var(--ouro-fundo);margin-bottom:8px}
+  .feito a{display:inline-block;margin-top:16px;background:var(--ouro);color:#000;text-decoration:none;font-weight:600;border-radius:999px;padding:14px 24px}
+  .regras{counter-reset:r;list-style:none;display:grid;gap:10px;font-size:.95rem}
+  .regras li{counter-increment:r;display:grid;grid-template-columns:30px 1fr;gap:8px}
+  .regras li:before{content:counter(r);font:700 .95rem 'Cinzel',serif;color:var(--ouro-fundo)}
+
+  .ganhos{display:grid;gap:14px;max-width:760px;margin:30px auto 0;text-align:left}
+  .ganho{border:1px solid rgba(211,174,65,.5);border-radius:20px;padding:20px 22px;background:rgba(255,255,255,.03)}
+  .ganho small{display:block;color:var(--ouro);font-weight:600;letter-spacing:.12em;text-transform:uppercase;font-size:.75rem}
+  .ganho .v{font:700 2.6rem/1.1 'Cinzel',Georgia,serif;color:var(--ouro);margin:6px 0 4px}
+  .ganho p{margin:0;color:rgba(247,243,234,.82);font-size:.98rem}
+  .ou{font:600 .95rem 'Cinzel',serif;color:rgba(247,243,234,.6);text-align:center;letter-spacing:.1em}
+  .abas{grid-template-columns:repeat(3,1fr);border-radius:18px}
+  .abas label{border-radius:14px;font-size:.9rem;line-height:1.25;padding:10px 6px}
+  .so{display:none}
+  #b-ind[style*="none"]+#b-cli{border:0;margin-top:0;padding-top:0}
+  footer{background:#000;color:rgba(247,243,234,.6);text-align:center;padding:28px 20px;font-size:.85rem}
+  footer a{color:var(--ouro);text-decoration:none}
+  @media (min-width:820px){
+    .ganhos{grid-template-columns:1fr auto 1fr;align-items:center}
+    main{max-width:1120px;display:grid;grid-template-columns:1fr 1fr;gap:0 56px;align-items:start}
+    main>section{margin-top:56px}
+    #sec-form{grid-column:2;grid-row:1 / span 2;position:sticky;top:24px}
+    #sec-como{grid-column:1;grid-row:1}
+    #sec-regras{grid-column:1;grid-row:2}
+    h2{text-align:left}
+  }
+</style>
+</head>
+<body>
+<header class="topo">
+  <a class="marca" href="/">RADIX ATELIÊ</a>
+  <h1>Indica e ganha.</h1>
+  <p>Conhece alguém que ia amar uma peça da Radix? Ou tem um negócio e quer um mimo com a sua marca? Tem vantagem pros dois casos.</p>
+  <div class="ganhos">
+    <div class="ganho"><small>Você indica</small><div class="v">15% em Pix</div><p>do valor final do projeto de quem você indicar.</p></div>
+    <div class="ou">OU</div>
+    <div class="ganho"><small>O projeto é pra você</small><div class="v">15% off</div><p>no seu primeiro projeto com a Radix. Nos seguintes, 10%.</p></div>
+  </div>
+  <span class="selo">Válido até 23/12/2026</span>
+</header>
+
+<main>
+  <section id="sec-como" aria-labelledby="como">
+    <h2 id="como">Como funciona</h2>
+    <ol class="passos">
+      <li><b>1</b><div><strong>Escolha o seu caminho</strong>Indicar alguém, avisar que alguém te indicou, ou pedir um projeto pra você ou pra sua empresa.</div></li>
+      <li><b>2</b><div><strong>Registre aqui na página</strong>Nome e WhatsApp. A gente recebe na hora e chama no WhatsApp.</div></li>
+      <li><b>3</b><div><strong>Fechou, ganhou</strong>Quem indicou recebe 15% em Pix. Quem pediu o projeto pra si ganha o desconto. Cada projeto gera uma vantagem só.</div></li>
+    </ol>
+    <p class="exemplo">Você indica a Carla. O projeto dela fica em <strong>R$ 200</strong> em peças (sem frete)<br>e você recebe <strong>R$ 30 no Pix</strong>.</p>
+  </section>
+
+  <section id="sec-form" aria-labelledby="registrar">
+    <h2 id="registrar">Registrar</h2>
+    <div class="cartao">
+      <form id="form" novalidate>
+        <div class="abas" role="radiogroup" aria-label="O que você quer fazer">
+          <label><input type="radio" name="tipo" value="Indicação" checked><span>Quero indicar</span></label>
+          <label><input type="radio" name="tipo" value="Fui indicado"><span>Fui indicado(a)</span></label>
+          <label><input type="radio" name="tipo" value="Projeto próprio"><span>Projeto pra mim</span></label>
+        </div>
+
+        <div class="bloco" id="b-ind">
+          <fieldset>
+            <legend id="l-ind">Seus dados</legend>
+            <div class="campo"><label for="in" id="lin">Seu nome</label><input id="in" maxlength="80" autocomplete="name"></div>
+            <div class="campo"><label for="it" id="lit">Seu WhatsApp (pra receber o Pix)</label><input id="it" type="tel" inputmode="tel" placeholder="(48) 99999-9999" maxlength="20"></div>
+          </fieldset>
+        </div>
+        <div class="bloco" id="b-cli">
+          <fieldset>
+            <legend id="l-cli">Quem você está indicando</legend>
+            <div class="campo"><label for="cn" id="lcn">Nome</label><input id="cn" maxlength="80"></div>
+            <div class="campo"><label for="ct" id="lct">WhatsApp</label><input id="ct" type="tel" inputmode="tel" placeholder="(48) 99999-9999" maxlength="20"></div>
+            <div class="campo so" id="c-emp"><label for="emp">Empresa (opcional)</label><input id="emp" maxlength="80" autocomplete="organization"></div>
+          </fieldset>
+        </div>
+        <div class="campo" style="margin-top:14px"><label for="recado">Recado (opcional)</label><textarea id="recado" maxlength="400" placeholder="Ex.: ela quer um brinde pra equipe do salão"></textarea></div>
+
+        <label class="ok"><input type="checkbox" id="aut"><span id="taut"></span></label>
+        <input class="isca" type="text" name="site" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button type="submit" id="enviar">Registrar indicação</button>
+        <p class="aviso" id="aviso" role="alert" hidden></p>
+      </form>
+      <div class="feito" id="feito" hidden>
+        <h3>Registrado!</h3>
+        <p id="feito-txt"></p>
+        <a id="feito-zap" href="https://wa.me/5548991460228" target="_blank" rel="noopener">Falar com a Radix no WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="sec-regras" aria-labelledby="regras">
+    <h2 id="regras">Regras</h2>
+    <ol class="regras">
+      <li><span>Vale para registros feitos nesta página e projetos fechados até <strong>23/12/2026</strong>.</span></li>
+      <li><span><strong>Cada projeto gera uma vantagem só:</strong> ou o Pix para quem indicou, ou o desconto para quem pediu o projeto pra si. Nunca os dois.</span></li>
+      <li><span><strong>Indicou:</strong> você recebe Pix de 15% do valor final da primeira compra de quem indicou. Quem foi indicado paga o valor normal.</span></li>
+      <li><span><strong>Projeto pra você ou pra sua empresa:</strong> 15% de desconto no primeiro projeto e 10% nos seguintes, dentro do prazo. Vale para quem ainda não é cliente da Radix.</span></li>
+      <li><span>Valor final é o valor das peças. <strong>O frete não entra no cálculo.</strong></span></li>
+      <li><span>O Pix é pago em até 7 dias depois que o pagamento do cliente indicado for confirmado.</span></li>
+      <li><span>Não há limite: quanto mais gente você indicar, mais você ganha.</span></li>
+      <li><span>O registro precisa ser feito antes de o orçamento ser fechado, e a pessoa indicada precisa ser cliente novo da Radix.</span></li>
+      <li><span>Se mais de uma pessoa indicar o mesmo cliente, vale o primeiro registro.</span></li>
+      <li><span>O desconto não soma com o desconto de 5% no Pix nem com outras promoções.</span></li>
+      <li><span>Ao indicar, você confirma que a pessoa topou receber contato da Radix. Os dados são usados só para esta campanha.</span></li>
+    </ol>
+  </section>
+</main>
+
+<footer>Radix Ateliê · Florianópolis, SC · <a href="/">radixatelie.com.br</a></footer>
+
+<script>
+const ENDPOINT = 'https://script.google.com/macros/s/AKfycbwV_oANDtdsJ3LXR1siQUCVlQ6NYu_4HjSGJt7M6YpK0kPStOuANqY2QNIrxHdbYpTN/exec';
+const f = document.getElementById('form');
+const $ = id => document.getElementById(id);
+const T = {
+  'Indicação': {ind:true, lind:'Seus dados', lin:'Seu nome', lit:'Seu WhatsApp (pra receber o Pix)', lcli:'Quem você está indicando', lcn:'Nome', lct:'WhatsApp', emp:false,
+    aut:'A pessoa que estou indicando sabe da indicação e topou receber contato da Radix pelo WhatsApp.', btn:'Registrar indicação'},
+  'Fui indicado': {ind:true, lind:'Quem te indicou', lin:'Nome de quem te indicou', lit:'WhatsApp de quem te indicou', lcli:'Seus dados', lcn:'Seu nome', lct:'Seu WhatsApp', emp:true,
+    aut:'Autorizo a Radix a falar comigo pelo WhatsApp sobre o meu projeto.', btn:'Registrar'},
+  'Projeto próprio': {ind:false, lcli:'Seus dados', lcn:'Seu nome', lct:'Seu WhatsApp', emp:true,
+    aut:'Autorizo a Radix a falar comigo pelo WhatsApp sobre o meu projeto.', btn:'Quero meu desconto'}
+};
+function troca(){
+  const t = T[f.tipo.value];
+  $('b-ind').style.display = t.ind ? '' : 'none';
+  if (t.ind) { $('l-ind').textContent = t.lind; $('lin').textContent = t.lin; $('lit').textContent = t.lit; }
+  $('l-cli').textContent = t.lcli; $('lcn').textContent = t.lcn; $('lct').textContent = t.lct;
+  $('c-emp').classList.toggle('so', !t.emp);
+  $('taut').textContent = t.aut; $('enviar').textContent = t.btn;
+  $('recado').placeholder = f.tipo.value === 'Indicação' ? 'Ex.: ela quer um brinde pra equipe do salão' : 'Conta um pouco da sua ideia (opcional)';
+}
+troca();
+f.addEventListener('change', e => { if (e.target.name === 'tipo') troca(); });
+const tel = v => v.replace(/\D/g,'');
+const v = id => $(id).value.trim();
+f.addEventListener('submit', async e => {
+  e.preventDefault();
+  const tipo = f.tipo.value, t = T[tipo], aviso = $('aviso'); aviso.hidden = true;
+  const falta = !v('cn') || tel(v('ct')).length < 10 || (t.ind && (!v('in') || tel(v('it')).length < 10));
+  if (falta) { aviso.textContent = 'Preencha os nomes e os WhatsApp com DDD.'; aviso.hidden = false; return; }
+  if (!$('aut').checked) { aviso.textContent = 'Marque a confirmação para continuar.'; aviso.hidden = false; return; }
+  const dados = new URLSearchParams({
+    tipo, indicador_nome: t.ind ? v('in') : '', indicador_tel: t.ind ? v('it') : '',
+    cliente_nome: v('cn'), cliente_tel: v('ct'), empresa: t.emp ? v('emp') : '',
+    recado: v('recado'), autorizou: 'Sim', site: f.site.value
+  });
+  const btn = $('enviar'); const txt = btn.textContent; btn.disabled = true; btn.textContent = 'Enviando...';
+  try {
+    await fetch(ENDPOINT, { method: 'POST', mode: 'no-cors', body: dados });
+    f.hidden = true; $('feito').hidden = false;
+    const msg = {
+      'Indicação': `Oi! Acabei de indicar ${v('cn')} pela página de indicação da Radix.`,
+      'Fui indicado': `Oi! Fui indicado(a) por ${v('in')} e quero fazer um orçamento.`,
+      'Projeto próprio': 'Oi! Me cadastrei na página de indicação e quero fazer um orçamento com o desconto.'
+    }[tipo];
+    $('feito-zap').href = 'https://wa.me/5548991460228?text=' + encodeURIComponent(msg);
+    $('feito-txt').textContent = tipo === 'Indicação'
+      ? 'A gente vai chamar quem você indicou pelo WhatsApp. Quando o projeto fechar, a gente te avisa do Pix.'
+      : 'Agora é só chamar a gente no WhatsApp pra começar o seu orçamento.';
+  } catch (err) {
+    aviso.textContent = 'Não foi possível enviar agora. Tenta de novo ou fala com a gente no WhatsApp.'; aviso.hidden = false;
+    btn.disabled = false; btn.textContent = txt;
+  }
+});
+</script>
+</body>
+</html>
