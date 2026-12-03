@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Indique e ganhe | Radix Ateliê</title>
 <meta name="robots" content="noindex, nofollow">
-<meta name="description" content="Indique alguém para a Radix Ateliê e ganhe 15% em Pix, ou leve 15% de desconto no seu projeto.">
+<meta name="description" content="Indique alguém para a Radix Ateliê e ganhe 15% no Pix, ou leve 15% de desconto no seu projeto.">
 <meta property="og:title" content="Indique e ganhe | Radix Ateliê">
-<meta property="og:description" content="Indicou, ganhou 15% em Pix. Ou leve 15% de desconto no seu projeto. Até 23/12.">
+<meta property="og:description" content="Indicou, ganhou 15% no Pix. Ou leve 15% de desconto no seu projeto. Até 23/12.">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="img/icone-32.png" sizes="32x32">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -71,7 +71,7 @@
   .ganho .v{font:700 2.6rem/1.1 'Cinzel',Georgia,serif;color:var(--ouro);margin:6px 0 4px}
   .ganho p{margin:0;color:rgba(247,243,234,.82);font-size:.98rem}
   .ou{font:600 .95rem 'Cinzel',serif;color:rgba(247,243,234,.6);text-align:center;letter-spacing:.1em}
-  .abas{grid-template-columns:repeat(3,1fr);border-radius:18px}
+  .abas{grid-template-columns:repeat(2,1fr);border-radius:18px}
   .abas label{border-radius:14px;font-size:.9rem;line-height:1.25;padding:10px 6px}
   .so{display:none}
   #b-ind[style*="none"]+#b-cli{border:0;margin-top:0;padding-top:0}
@@ -91,10 +91,10 @@
 <body>
 <header class="topo">
   <a class="marca" href="/">RADIX ATELIÊ</a>
-  <h1>Indica e ganha.</h1>
+  <h1>Indique e ganhe.</h1>
   <p>Conhece alguém que ia amar uma peça da Radix? Ou tem um negócio e quer um mimo com a sua marca? Tem vantagem pros dois casos.</p>
   <div class="ganhos">
-    <div class="ganho"><small>Você indica</small><div class="v">15% em Pix</div><p>do valor final do projeto de quem você indicar.</p></div>
+    <div class="ganho"><small>Você indica</small><div class="v">15% no Pix</div><p>do valor final do projeto de quem você indicar.</p></div>
     <div class="ou">OU</div>
     <div class="ganho"><small>O projeto é pra você</small><div class="v">15% off</div><p>no seu primeiro projeto com a Radix. Nos seguintes, 10%.</p></div>
   </div>
@@ -105,9 +105,9 @@
   <section id="sec-como" aria-labelledby="como">
     <h2 id="como">Como funciona</h2>
     <ol class="passos">
-      <li><b>1</b><div><strong>Escolha o seu caminho</strong>Indicar alguém, avisar que alguém te indicou, ou pedir um projeto pra você ou pra sua empresa.</div></li>
+      <li><b>1</b><div><strong>Escolha o seu caminho</strong>Indicar alguém ou pedir um projeto pra você ou pra sua empresa.</div></li>
       <li><b>2</b><div><strong>Registre aqui na página</strong>Nome e WhatsApp. A gente recebe na hora e chama no WhatsApp.</div></li>
-      <li><b>3</b><div><strong>Fechou, ganhou</strong>Quem indicou recebe 15% em Pix. Quem pediu o projeto pra si ganha o desconto. Cada projeto gera uma vantagem só.</div></li>
+      <li><b>3</b><div><strong>Fechou, ganhou</strong>Quem indicou recebe 15% no Pix. Quem pediu o projeto pra si ganha o desconto. Cada projeto gera uma vantagem só.</div></li>
     </ol>
     <p class="exemplo">Você indica a Carla. O projeto dela fica em <strong>R$ 200</strong> em peças (sem frete)<br>e você recebe <strong>R$ 30 no Pix</strong>.</p>
   </section>
@@ -118,7 +118,6 @@
       <form id="form" novalidate>
         <div class="abas" role="radiogroup" aria-label="O que você quer fazer">
           <label><input type="radio" name="tipo" value="Indicação" checked><span>Quero indicar</span></label>
-          <label><input type="radio" name="tipo" value="Fui indicado"><span>Fui indicado(a)</span></label>
           <label><input type="radio" name="tipo" value="Projeto próprio"><span>Projeto pra mim</span></label>
         </div>
 
@@ -179,8 +178,6 @@ const $ = id => document.getElementById(id);
 const T = {
   'Indicação': {ind:true, lind:'Seus dados', lin:'Seu nome', lit:'Seu WhatsApp (pra receber o Pix)', lcli:'Quem você está indicando', lcn:'Nome', lct:'WhatsApp', emp:false,
     aut:'A pessoa que estou indicando sabe da indicação e topou receber contato da Radix pelo WhatsApp.', btn:'Registrar indicação'},
-  'Fui indicado': {ind:true, lind:'Quem te indicou', lin:'Nome de quem te indicou', lit:'WhatsApp de quem te indicou', lcli:'Seus dados', lcn:'Seu nome', lct:'Seu WhatsApp', emp:true,
-    aut:'Autorizo a Radix a falar comigo pelo WhatsApp sobre o meu projeto.', btn:'Registrar'},
   'Projeto próprio': {ind:false, lcli:'Seus dados', lcn:'Seu nome', lct:'Seu WhatsApp', emp:true,
     aut:'Autorizo a Radix a falar comigo pelo WhatsApp sobre o meu projeto.', btn:'Quero meu desconto'}
 };
@@ -214,7 +211,6 @@ f.addEventListener('submit', async e => {
     f.hidden = true; $('feito').hidden = false;
     const msg = {
       'Indicação': `Oi! Acabei de indicar ${v('cn')} pela página de indicação da Radix.`,
-      'Fui indicado': `Oi! Fui indicado(a) por ${v('in')} e quero fazer um orçamento.`,
       'Projeto próprio': 'Oi! Me cadastrei na página de indicação e quero fazer um orçamento com o desconto.'
     }[tipo];
     $('feito-zap').href = 'https://wa.me/5548991460228?text=' + encodeURIComponent(msg);
