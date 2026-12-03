@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /p/
+Disallow: /_fonte/
+
+Sitemap: https://radixatelie.com.br/sitemap.xml
