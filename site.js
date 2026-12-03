@@ -9,6 +9,29 @@ if (WHATSAPP) {
   document.querySelectorAll('[data-whatsapp-texto]').forEach(el => el.textContent = n);
 }
 
+// WhatsApp flutuante: botão fixo no canto; o clique abre um balão com "Falar pelo WhatsApp".
+const ICONE_ZAP = '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3.2C8.9 3.2 3.2 8.8 3.2 15.7c0 2.4.7 4.7 2 6.7L3.4 28.8l6.6-1.7c1.8 1 3.9 1.5 6 1.5 7.1 0 12.8-5.6 12.8-12.6S23.1 3.2 16 3.2z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M11.7 9.6c-.3-.6-.6-.6-.9-.6h-.8c-.3 0-.7.1-1.1.5-.4.4-1.4 1.4-1.4 3.4s1.5 3.9 1.7 4.2c.2.3 2.9 4.6 7.1 6.3 3.5 1.4 4.2 1.1 5 1 .8-.1 2.4-1 2.8-1.9.3-.9.3-1.7.2-1.9-.1-.2-.4-.3-.8-.5l-2.8-1.4c-.4-.2-.7-.2-.9.2-.3.4-1 1.3-1.3 1.5-.2.3-.5.3-.9.1-.4-.2-1.7-.6-3.2-2-1.2-1-2-2.3-2.2-2.7-.2-.4 0-.6.2-.8l.6-.7c.2-.2.3-.4.4-.7.1-.3 0-.5 0-.7l-1.4-3.3z" fill="currentColor"/></svg>';
+if (WHATSAPP) {
+  const link = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(MENSAGEM);
+  const zap = document.createElement('div');
+  zap.className = 'zap';
+  zap.innerHTML =
+    '<div class="zap-balao" id="zap-balao" role="dialog" aria-label="Falar com a Radix Ateliê" hidden>' +
+      '<button class="zap-fechar" type="button" aria-label="Fechar">×</button>' +
+      '<strong>Oi! Tudo bem?</strong>' +
+      '<p>Conta pra gente a sua ideia que a gente te ajuda a tirar ela do papel.</p>' +
+      '<a href="' + link + '" target="_blank" rel="noopener">' + ICONE_ZAP + 'Falar pelo WhatsApp</a>' +
+    '</div>' +
+    '<button class="zap-botao" type="button" aria-label="Abrir conversa no WhatsApp" aria-expanded="false" aria-controls="zap-balao">' + ICONE_ZAP + '</button>';
+  document.body.appendChild(zap);
+  const balao = zap.querySelector('.zap-balao'), botao = zap.querySelector('.zap-botao');
+  const abre = sim => { balao.hidden = !sim; botao.setAttribute('aria-expanded', sim); };
+  botao.addEventListener('click', () => abre(balao.hidden));
+  zap.querySelector('.zap-fechar').addEventListener('click', () => abre(false));
+  document.addEventListener('click', e => { if (!zap.contains(e.target)) abre(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') abre(false); });
+}
+
 // Contador de visitas (GoatCounter, gratuito e sem cookies). Crie a conta em goatcounter.com e coloque o código aqui.
 const CONTADOR = 'radixatelie';   // radixatelie.goatcounter.com
 if (CONTADOR) {
