@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Suporte Dragão · Radix</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: ateliê apresentando uma peça de colecionador, caloroso e direto
+   IDEA: vitrine de estatueta, a peça girando sobre fundo branco
+   PICTURE: o próprio modelo 3D, grande, que o cliente gira com o dedo
+   COLOUR and TYPE: branco de vitrine, preto e o ouro da Radix; Cinzel nos títulos, Montserrat no texto
+   LAYOUT: título curto, vitrine 3D ocupando a tela, ficha da peça embaixo, contato no fim */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e0e0f);--ink:light-dark(#141414,#f1efe9);--mut:light-dark(#5d5a55,#b4afa6);--gold:#D3AE41;--line:light-dark(#e7e3da,#2a2826);--card:light-dark(#faf8f3,#171615)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Montserrat,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Cinzel,Georgia,serif;font-weight:700;line-height:1.05;text-wrap:balance;margin:0}
+.band{padding:clamp(20px,3.5vw,48px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-bottom:0}
+.brand{font-family:Cinzel,Georgia,serif;font-weight:700;letter-spacing:.02em;font-size:18px}
+.brand small{display:block;font:500 12px Montserrat,sans-serif;color:var(--mut);letter-spacing:0}
+.top h1{font-size:clamp(30px,4.4vw,48px);margin-top:14px;flex-basis:100%}
+.top p{margin:8px 0 0;color:var(--mut);max-width:62ch}
+.tag{display:inline-block;border:1px solid var(--gold);color:light-dark(#7a6216,var(--gold));border-radius:999px;padding:3px 12px;font-size:13px;font-weight:600}
+</style>
+<header class="band top wrap">
+  <div class="brand">RADIX <small>Ateliê</small></div>
+  <span class="tag">Prévia do projeto</span>
+  <h1>Suporte de controle Dragão</h1>
+  <p>Gire, aproxime e veja de todos os lados. O controle aparece encaixado na sela, com as alças dentro dos alforjes.</p>
+</header>
+
+<style>
+.stage{position:relative;height:min(72vh,680px);min-height:380px;background:#fff;border-block:1px solid var(--line)}
+#c{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+#c:active{cursor:grabbing}
+.load{position:absolute;inset:0;display:grid;place-items:center;color:#5d5a55;font-weight:500;background:#fff;transition:opacity .4s}
+.load.ok{opacity:0;pointer-events:none}
+.bar{width:min(260px,70vw);height:4px;background:#eee;border-radius:4px;overflow:hidden;margin-top:10px}
+.bar i{display:block;height:100%;width:0;background:var(--gold)}
+.ctl{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);display:flex;gap:8px;flex-wrap:wrap;justify-content:center;width:max-content;max-width:calc(100% - 24px)}
+.ctl button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid #d9d4c8;background:#ffffffee;color:#141414;font:600 14px Montserrat,sans-serif;cursor:pointer;backdrop-filter:blur(6px)}
+.ctl button[aria-pressed=true]{background:#141414;color:#fff;border-color:#141414}
+.ctl button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.hint{position:absolute;top:12px;left:50%;transform:translateX(-50%);font-size:13px;color:#7b776f;background:#ffffffcc;padding:4px 12px;border-radius:999px;white-space:nowrap}
+</style>
+<section class="stage" aria-label="Visualizador 3D da peça">
+  <canvas id="c"></canvas>
+  <div class="hint">Arraste para girar · pinça ou roda para aproximar</div>
+  <div class="load" id="load"><div><span id="ltxt">Carregando a peça…</span><div class="bar"><i id="lbar"></i></div></div></div>
+  <div class="ctl">
+    <button id="bCtrl" aria-pressed="true">Controle</button>
+    <button id="bSpin" aria-pressed="true">Girar sozinho</button>
+    <button id="bReset">Voltar à frente</button>
+  </div>
+</section>
+
+<style>
+.ficha{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px}
+.it{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.it h2{font-size:17px;margin-bottom:6px}
+.it p{margin:0;color:var(--mut);font-size:15px}
+.it b{color:var(--ink);font-weight:600;white-space:nowrap}
+.nota{margin:18px 0 0;font-size:14px;color:var(--mut)}
+</style>
+<section class="band wrap">
+  <div class="ficha">
+    <div class="it"><h2>Tamanho</h2><p>Cerca de <b>28 × 22 × 24 cm</b> com as asas abertas, para o controle DualSense no tamanho real.</p></div>
+    <div class="it"><h2>Peças</h2><p>Impresso em <b>3 partes</b>: o dragão com a base e as duas asas, que encaixam nos ombros com pino.</p></div>
+    <div class="it"><h2>Material</h2><p><b>PETG preto fosco</b>, com as escamas, as membranas das asas e o couro da sela em relevo.</p></div>
+    <div class="it"><h2>Encaixe</h2><p>A sela segura o controle por baixo e as alças descem nos alforjes. Ele entra e sai por cima, sem apertar.</p></div>
+  </div>
+  <p class="nota">Esta é a prévia do desenho. No arquivo final ainda entram os ajustes finos de encaixe: o berço da sela no milímetro, os alforjes por dentro e a folga das asas.</p>
+</section>
+
+<style>
+.foot{border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
+.foot a{color:var(--ink);font-weight:600;text-decoration-color:var(--gold);text-underline-offset:3px}
+.foot span{color:var(--mut);font-size:14px}
+</style>
+<footer class="band foot wrap">
+  <span>Radix Ateliê · Florianópolis, SC</span>
+  <span>WhatsApp <a href="https://wa.me/5548991460228">(48) 99146-0228</a> · Instagram <a href="https://instagram.com/radix.atelie">@radix.atelie</a></span>
+</footer>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+{
+const cv=document.getElementById('c'),load=document.getElementById('load'),lbar=document.getElementById('lbar'),ltxt=document.getElementById('ltxt');
+const R=new THREE.WebGLRenderer({canvas:cv,antialias:true});
+R.setPixelRatio(Math.min(devicePixelRatio,2));R.outputColorSpace=THREE.SRGBColorSpace;R.toneMapping=THREE.ACESFilmicToneMapping;
+const S=new THREE.Scene();S.background=new THREE.Color('#ffffff');
+const cam=new THREE.PerspectiveCamera(32,1,1,5000);
+const ctl=new OrbitControls(cam,cv);ctl.enableDamping=true;ctl.autoRotate=true;ctl.autoRotateSpeed=1.2;ctl.minDistance=180;ctl.maxDistance=1400;ctl.maxPolarAngle=Math.PI*0.53;
+S.add(new THREE.HemisphereLight(0xffffff,0xb9b2a6,1.3));
+const k=new THREE.DirectionalLight(0xffffff,2.2);k.position.set(-300,500,400);S.add(k);
+const f=new THREE.DirectionalLight(0xfff3dc,0.9);f.position.set(400,200,-300);S.add(f);
+const floor=new THREE.Mesh(new THREE.CircleGeometry(260,64),new THREE.MeshBasicMaterial({color:0xf3f1ec}));floor.rotation.x=-Math.PI/2;floor.position.y=-0.5;S.add(floor);
+const home=new THREE.Vector3(0,135,620),tgt=new THREE.Vector3(0,110,0);
+function reset(){cam.position.copy(home);ctl.target.copy(tgt);ctl.update()}
+reset();
+let ctrlMesh=null;
+function size(){const w=cv.clientWidth,h=cv.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.position.z=Math.max(cam.position.z,0);cam.updateProjectionMatrix()}
+const ro=new ResizeObserver(size);ro.observe(cv);size();
+async function getModel(){
+  const r=await fetch('modelo.glb');const tot=+r.headers.get('Content-Length')||0;const rd=r.body.getReader();const parts=[];let got=0;
+  for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;
+    lbar.style.width=tot?(100*got/tot).toFixed(0)+'%':'60%';ltxt.textContent='Carregando a peça… '+(got/1e6).toFixed(1)+' MB'}
+  const buf=new Uint8Array(got);let o=0;for(const p of parts){buf.set(p,o);o+=p.length}
+  return buf.buffer;
+}
+getModel().then(ab=>new GLTFLoader().parse(ab,'',g=>{
+  g.scene.traverse(m=>{if(!m.isMesh)return;m.geometry.computeVertexNormals();
+    const isC=/controle/.test(m.name)||/controle/.test(m.parent?.name||'');
+    m.material=isC?new THREE.MeshStandardMaterial({color:0xf2f2f4,roughness:.45,metalness:0}):new THREE.MeshStandardMaterial({color:0x2b2a2c,roughness:.82,metalness:.05});
+    if(isC)ctrlMesh=m});
+  S.add(g.scene);load.classList.add('ok');
+},e=>{ltxt.textContent='Não foi possível carregar a peça. Atualize a página.'})).catch(()=>{ltxt.textContent='Não foi possível carregar a peça. Atualize a página.'});
+const bC=document.getElementById('bCtrl'),bS=document.getElementById('bSpin');
+bC.addEventListener('click',()=>{if(!ctrlMesh)return;ctrlMesh.visible=!ctrlMesh.visible;bC.setAttribute('aria-pressed',ctrlMesh.visible)});
+bS.addEventListener('click',()=>{ctl.autoRotate=!ctl.autoRotate;bS.setAttribute('aria-pressed',ctl.autoRotate)});
+document.getElementById('bReset').addEventListener('click',reset);
+cv.addEventListener('pointerdown',()=>{if(ctl.autoRotate){ctl.autoRotate=false;bS.setAttribute('aria-pressed',false)}});
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){ctl.autoRotate=false;bS.setAttribute('aria-pressed',false)}
+(function loop(){requestAnimationFrame(loop);ctl.update();R.render(S,cam)})();
+}
+</script>
+</body>
+</html>
