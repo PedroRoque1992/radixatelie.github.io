@@ -34,16 +34,16 @@ h1,h2{font-family:Cinzel,Georgia,serif;font-weight:700;line-height:1.05;text-wra
 </style>
 <header class="band top wrap">
   <div class="brand">RADIX <small>Ateliê</small></div>
-  <span class="tag">Prévia do projeto</span>
+  <span class="tag">Versão final</span>
   <h1>Suporte de controle Dragão</h1>
   <p>Gire, aproxime e veja de todos os lados. O controle aparece encaixado na sela, com as alças dentro dos alforjes.</p>
 </header>
 
 <style>
-.stage{position:relative;height:min(72vh,680px);min-height:380px;background:radial-gradient(ellipse 85% 75% at 50% 40%,#ececed 0%,#cfcfd1 55%,#a4a4a8 100%);border-block:1px solid var(--line)}
+.stage{position:relative;height:min(72vh,680px);min-height:380px;background:radial-gradient(ellipse 85% 75% at 50% 38%,#e4e4e6 0%,#bdbdc1 45%,#8e8e93 100%);border-block:1px solid var(--line)}
 #c{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
 #c:active{cursor:grabbing}
-.load{position:absolute;inset:0;display:grid;place-items:center;color:#5d5a55;font-weight:500;background:radial-gradient(ellipse 85% 75% at 50% 40%,#ececed 0%,#cfcfd1 55%,#a4a4a8 100%);transition:opacity .4s}
+.load{position:absolute;inset:0;display:grid;place-items:center;color:#5d5a55;font-weight:500;background:radial-gradient(ellipse 85% 75% at 50% 38%,#e4e4e6 0%,#bdbdc1 45%,#8e8e93 100%);transition:opacity .4s}
 .load.ok{opacity:0;pointer-events:none}
 .bar{width:min(260px,70vw);height:4px;background:#eee;border-radius:4px;overflow:hidden;margin-top:10px}
 .bar i{display:block;height:100%;width:0;background:var(--gold)}
@@ -55,10 +55,11 @@ h1,h2{font-family:Cinzel,Georgia,serif;font-weight:700;line-height:1.05;text-wra
 </style>
 <section class="stage" aria-label="Visualizador 3D da peça">
   <canvas id="c"></canvas>
-  <div class="hint">Arraste para girar · pinça ou roda para aproximar</div>
+  <div class="hint" id="hint">Arraste para girar · pinça ou roda para aproximar</div>
   <div class="load" id="load"><div><span id="ltxt">Carregando a peça…</span><div class="bar"><i id="lbar"></i></div></div></div>
   <div class="ctl">
     <button id="bCtrl" aria-pressed="true">Controle</button>
+    <button id="bLuz" aria-pressed="false">Mover luz</button>
     <button id="bSpin" aria-pressed="true">Girar sozinho</button>
     <button id="bReset">Voltar à frente</button>
   </div>
@@ -79,7 +80,7 @@ h1,h2{font-family:Cinzel,Georgia,serif;font-weight:700;line-height:1.05;text-wra
     <div class="it"><h2>Material</h2><p><b>PETG preto fosco</b>, com as escamas, as membranas das asas e o couro da sela em relevo.</p></div>
     <div class="it"><h2>Encaixe</h2><p>A sela segura o controle por baixo e as alças descem nos alforjes. Ele entra e sai por cima, sem apertar.</p></div>
   </div>
-  <p class="nota">Esta é a prévia do desenho. No arquivo final ainda entram os ajustes finos de encaixe: o berço da sela no milímetro, os alforjes por dentro e a folga das asas.</p>
+  <p class="nota">Esta é a versão final do desenho, com os encaixes já conferidos com o DualSense em tamanho real. No visualizador o modelo está simplificado para abrir rápido no celular; a peça impressa tem o detalhe completo.</p>
 </section>
 
 <style>
@@ -104,11 +105,17 @@ R.setPixelRatio(Math.min(devicePixelRatio,2));R.outputColorSpace=THREE.SRGBColor
 const S=new THREE.Scene();
 const cam=new THREE.PerspectiveCamera(32,1,1,5000);
 const ctl=new OrbitControls(cam,cv);ctl.enableDamping=true;ctl.autoRotate=true;ctl.autoRotateSpeed=1.2;ctl.minDistance=180;ctl.maxDistance=1400;ctl.maxPolarAngle=Math.PI*0.53;
-S.add(new THREE.HemisphereLight(0xffffff,0xb9b2a6,1.3));
-const k=new THREE.DirectionalLight(0xffffff,2.2);k.position.set(-300,500,400);S.add(k);
+S.add(new THREE.HemisphereLight(0xffffff,0xb9b2a6,0.95));
+const k=new THREE.DirectionalLight(0xffffff,1.5);k.position.set(-300,500,400);S.add(k);
 const f=new THREE.DirectionalLight(0xfff3dc,0.9);f.position.set(400,200,-300);S.add(f);
 const floor=new THREE.Mesh(new THREE.CircleGeometry(260,64),new THREE.MeshBasicMaterial({color:0x6e6e72,transparent:true,opacity:.22}));floor.rotation.x=-Math.PI/2;floor.position.y=-0.5;S.add(floor);
 const home=new THREE.Vector3(0,135,620),tgt=new THREE.Vector3(0,110,0);
+/* spot de luz fixo na cena, movido pelo botão "Mover luz" */
+const spot=new THREE.SpotLight(0xffffff,4.5,0,Math.PI/7,0.55,0);spot.target.position.copy(tgt);S.add(spot,spot.target);
+const lamp=new THREE.Mesh(new THREE.SphereGeometry(9,24,16),new THREE.MeshBasicMaterial({color:0xffe9a8}));lamp.visible=false;S.add(lamp);
+let lAz=0.6,lEl=0.75;const lR=480;
+function placeLight(){lEl=Math.min(1.45,Math.max(0.08,lEl));const p=new THREE.Vector3(Math.sin(lAz)*Math.cos(lEl),Math.sin(lEl),Math.cos(lAz)*Math.cos(lEl)).multiplyScalar(lR).add(tgt);spot.position.copy(p);lamp.position.copy(p)}
+placeLight();
 function reset(){cam.position.copy(home);ctl.target.copy(tgt);ctl.update()}
 reset();
 let ctrlMesh=null;
@@ -132,6 +139,13 @@ const bC=document.getElementById('bCtrl'),bS=document.getElementById('bSpin');
 bC.addEventListener('click',()=>{if(!ctrlMesh)return;ctrlMesh.visible=!ctrlMesh.visible;bC.setAttribute('aria-pressed',ctrlMesh.visible)});
 bS.addEventListener('click',()=>{ctl.autoRotate=!ctl.autoRotate;bS.setAttribute('aria-pressed',ctl.autoRotate)});
 document.getElementById('bReset').addEventListener('click',reset);
+const bL=document.getElementById('bLuz'),hint=document.getElementById('hint');let luz=false,drag=null;
+bL.addEventListener('click',()=>{luz=!luz;bL.setAttribute('aria-pressed',luz);ctl.enabled=!luz;lamp.visible=luz;
+  if(luz){ctl.autoRotate=false;bS.setAttribute('aria-pressed',false)}
+  hint.textContent=luz?'Arraste para mover a luz':'Arraste para girar · pinça ou roda para aproximar'});
+cv.addEventListener('pointerdown',e=>{if(!luz)return;drag={x:e.clientX,y:e.clientY};cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointermove',e=>{if(!luz||!drag)return;lAz-=(e.clientX-drag.x)*0.01;lEl-=(e.clientY-drag.y)*0.008;drag={x:e.clientX,y:e.clientY};placeLight()});
+cv.addEventListener('pointerup',()=>{drag=null});cv.addEventListener('pointercancel',()=>{drag=null});
 cv.addEventListener('pointerdown',()=>{if(ctl.autoRotate){ctl.autoRotate=false;bS.setAttribute('aria-pressed',false)}});
 if(matchMedia('(prefers-reduced-motion: reduce)').matches){ctl.autoRotate=false;bS.setAttribute('aria-pressed',false)}
 (function loop(){requestAnimationFrame(loop);ctl.update();R.render(S,cam)})();
