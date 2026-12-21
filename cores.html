@@ -31,6 +31,10 @@ body.pg-cores{background:#000}
 @media(max-width:860px){.cc-hero{grid-template-columns:1fr;gap:22px}}
 .cc-palco{position:relative;aspect-ratio:4/3;border:1px solid var(--l);overflow:hidden;transition:background .5s}
 .cc-palco img{position:absolute;inset:7%;width:86%;height:86%;object-fit:contain;transition:opacity .3s}
+.cc-palco canvas{position:absolute;inset:0;width:100%!important;height:100%!important;cursor:grab;touch-action:pan-y;opacity:0;transition:opacity .4s}
+.cc-palco.tem3d canvas{opacity:1}.cc-palco.tem3d img{opacity:0}
+.cc-palco canvas:active{cursor:grabbing}
+.cc-dica{z-index:2;position:absolute;right:18px;bottom:14px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:rgba(247,243,234,.75);pointer-events:none;display:none}.cc-palco.tem3d .cc-dica{display:block}
 .cc-palco i{position:absolute;width:18px;height:18px;border-color:var(--g);border-style:solid;opacity:.8}
 .cc-palco .c1{top:10px;left:10px;border-width:1px 0 0 1px}.cc-palco .c2{top:10px;right:10px;border-width:1px 1px 0 0}.cc-palco .c3{bottom:10px;left:10px;border-width:0 0 1px 1px}.cc-palco .c4{bottom:10px;right:10px;border-width:0 1px 1px 0}
 .cc-idx{z-index:2;position:absolute;left:18px;bottom:14px;font-family:var(--serif);font-size:13px;letter-spacing:.2em;color:var(--m)}
@@ -93,7 +97,7 @@ body.pg-cores{background:#000}
   <h1>Cartela de cores</h1>
   <p class="intro">Uma peça só, nas 16 cores: a Moldura Yggdrasil, a árvore da Radix. Assim dá para comparar cor com cor, do mesmo jeito. Toque numa cor para ver de perto.</p>
   <section class="cc-hero">
-    <div class="cc-palco" id="palco"><img id="foto" alt=""><i class="c1"></i><i class="c2"></i><i class="c3"></i><i class="c4"></i><div class="cc-idx" id="idx"></div></div>
+    <div class="cc-palco" id="palco"><img id="foto" alt=""><i class="c1"></i><i class="c2"></i><i class="c3"></i><i class="c4"></i><div class="cc-idx" id="idx"></div><div class="cc-dica">Arraste para girar</div></div>
     <div class="cc-info" id="info"></div>
   </section>
   <nav class="cc-filtros" id="filtros" aria-label="Famílias de cores"></nav>
@@ -141,8 +145,8 @@ const hx=a=>'#'+a.map(v=>Math.max(0,Math.min(255,Math.round(v))).toString(16).pa
 const mix=(h,t,k)=>{const a=rgb(h),b=rgb(t);return hx(a.map((v,i)=>v+(b[i]-v)*k))};
 const lum=h=>{const [r,g,b]=rgb(h);return (0.2126*r+0.7152*g+0.0722*b)/255};
 const tons=h=>[['Sombra',mix(h,'#000000',.62)],['Meia-sombra',mix(h,'#000000',.32)],['Cor real',h.toUpperCase()],['Luz',mix(h,'#FFFFFF',.28)],['Brilho',mix(h,'#FFFFFF',.6)]];
-// cores escuras ganham fundo claro (caixa de luz); as demais ficam no escuro com luz na cor
-const fundo=h=>lum(h)<0.30?'radial-gradient(circle at 50% 44%, #F7F3EA 0%, #DCD3C3 55%, #A89F90 100%)':'radial-gradient(circle at 50% 44%, '+mix(h,'#000000',.55)+' 0%, #0B0B0A 62%, #000 100%)';
+// fundo sempre cinza em degradê: cinza claro para cores escuras, cinza escuro para as demais
+const fundo=h=>lum(h)<0.30?'radial-gradient(circle at 50% 44%, #C4C4C2 0%, #979795 55%, #696967 100%)':'radial-gradient(circle at 50% 44%, #5E5E5C 0%, #383837 58%, #1C1C1B 100%)';
 const porId={};CORES.forEach((c,i)=>{porId[c.id]=c;c.n=i+1});
 const FAMS=['Todas','Neutros','Vibrantes','Translúcidos','Premium'];
 let sel='vermelho',fam='Todas';
@@ -155,6 +159,7 @@ function desenha(){
  const c=porId[sel],t=tons(c.hex);
  document.getElementById('palco').style.background=fundo(c.hex);
  const im=document.getElementById('foto');im.src=IMG(c.id);im.alt='Moldura Yggdrasil em '+c.nome;
+ if(window.pinta3d)pinta3d(c);
  document.getElementById('idx').textContent=pad(c.n)+' / '+pad(CORES.length);
  document.getElementById('info').innerHTML=
   '<div class="cc-tags"><span class="cc-tag">'+c.fam+'</span><span class="cc-tag">'+c.tipo+'</span>'+(c.premium?'<span class="cc-tag ouro">Premium</span>':'')+'</div>'+
@@ -173,6 +178,76 @@ function desenha(){
 }
 document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')passo(1);if(e.key==='ArrowLeft')passo(-1)});
 desenha();
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+// Moldura Yggdrasil em 3D: gira sozinha, arrasta para girar, troca de cor com a cartela
+(function(){
+ if(!window.THREE)return;
+ const T=THREE,palco=document.getElementById('palco'),lin=h=>new T.Color(h).convertSRGBToLinear();
+ const calmo=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ let r;try{r=new T.WebGLRenderer({antialias:true,alpha:true})}catch(e){return}
+ r.setPixelRatio(Math.min(devicePixelRatio,2));r.outputEncoding=T.sRGBEncoding;
+ const cena=new T.Scene(),cam=new T.PerspectiveCamera(30,4/3,1,5000);
+ cena.add(new T.HemisphereLight(0xfff4dd,0x201a10,0.85));
+ const sol=new T.DirectionalLight(0xffffff,0.9);sol.position.set(-40,60,90);cena.add(sol);
+ const contra=new T.DirectionalLight(0xD3AE41,0.3);contra.position.set(50,-30,-60);cena.add(contra);
+ const giro=new T.Group();cena.add(giro);
+ // partes: 0 corpo, 1 disco da árvore (cor escolhida); 2 árvore, 4 texto (contraste); 3 luz de LED (fixa)
+ let malhas=[],dist=300,alvoY=-0.25,alvoX=0.08,parado=999,pronto=false,pendente=null;
+ const contraste=h=>lum(h)>0.47?'#2F2F2F':'#F6F6F3';
+ window.pinta3d=c=>{
+  if(!pronto){pendente=c;return}
+  const tr=c.tipo==='Translúcido',k=contraste(c.hex);
+  malhas.forEach((m,i)=>{const M=m.material;
+   if(i===0||i===1){M.color.copy(lin(c.hex));M.transparent=tr;M.opacity=tr?0.82:1;M.roughness=c.id==='fibra-carbono'?0.85:0.45;M.depthWrite=!tr;M.needsUpdate=true}
+   else if(i===2){M.color.copy(lin(k))}
+   else if(i===4){M.color.copy(lin(mix(c.hex,'#000000',.08)));M.transparent=tr;M.opacity=tr?0.82:1;M.depthWrite=!tr;M.needsUpdate=true}});
+  if(placa)desenhaPlaca(k);
+ };
+ // "SUA FOTO AQUI" na área da foto, como nas imagens da cartela
+ let placa=null;const tela=document.createElement('canvas');tela.width=512;tela.height=652;const tex=new T.CanvasTexture(tela);tex.encoding=T.sRGBEncoding;tex.anisotropy=4;
+ function desenhaPlaca(k){const g=tela.getContext('2d');g.clearRect(0,0,512,652);g.fillStyle=k;g.textAlign='center';g.textBaseline='middle';
+  g.font='500 54px Cinzel, serif';g.fillText('SUA FOTO',256,292);g.fillText('AQUI',256,370);
+  g.fillRect(126,198,260,5);g.fillRect(126,452,260,5);tex.needsUpdate=true}
+ Promise.all([fetch('catalogo/m/moldura-ygg.json').then(x=>x.json()),fetch('catalogo/m/moldura-ygg.bin').then(x=>x.arrayBuffer())]).then(([meta,bin])=>{
+  const peca=new T.Group();
+  meta.partes.forEach(p=>{
+   const vq=new Int16Array(bin,p.ov,p.nv*3),pos=new Float32Array(p.nv*3);
+   for(let k=0;k<pos.length;k++)pos[k]=vq[k]/100;
+   const idx=p.i32?new Uint32Array(bin,p.oi,p.ni):new Uint16Array(bin,p.oi,p.ni);
+   let g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(pos,3));g.setIndex(new T.BufferAttribute(idx,1));
+   if(!p.liso)g=g.toNonIndexed();g.computeVertexNormals();
+   const m=new T.Mesh(g,new T.MeshStandardMaterial({color:lin(p.cor),roughness:0.45,metalness:0.02,side:T.DoubleSide}));
+   malhas.push(m);peca.add(m);
+  });
+  const cx=new T.Box3().setFromObject(peca),ctr=cx.getCenter(new T.Vector3()),raio=cx.getSize(new T.Vector3()).length()/2;
+  placa=new T.Mesh(new T.PlaneGeometry(80.2,102.2),new T.MeshBasicMaterial({map:tex,transparent:true,depthWrite:false}));
+  placa.rotation.x=Math.PI/2;placa.position.set(52,-1.08,66);peca.add(placa);
+  peca.position.sub(ctr);const sup=new T.Group();sup.add(peca);sup.rotation.x=-Math.PI/2;giro.add(sup);
+  dist=raio*3.1;cam.position.set(0,0,dist);giro.rotation.set(alvoX,alvoY,0);
+  palco.prepend(r.domElement);tamanho();pronto=true;
+  pinta3d(pendente||porId[sel]);palco.classList.add('tem3d');quadro();
+  if(document.fonts)document.fonts.ready.then(()=>pinta3d(porId[sel]));
+ }).catch(()=>{});
+ function tamanho(){const w=palco.clientWidth,h=palco.clientHeight;if(!w)return;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+ new ResizeObserver(tamanho).observe(palco);
+ let arr=false,px=0,py=0;
+ palco.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button!==0)return;arr=true;px=e.clientX;py=e.clientY;parado=0;palco.setPointerCapture(e.pointerId)});
+ palco.addEventListener('pointermove',e=>{if(!arr)return;alvoY+=(e.clientX-px)*0.012;alvoX=Math.max(-0.9,Math.min(0.9,alvoX+(e.clientY-py)*0.008));px=e.clientX;py=e.clientY;parado=0});
+ const solta=()=>{arr=false};palco.addEventListener('pointerup',solta);palco.addEventListener('pointercancel',solta);
+ let visivel=true;new IntersectionObserver(es=>{visivel=es[0].isIntersecting}).observe(palco);
+ function quadro(){
+  if(visivel&&!document.hidden){
+   parado++;
+   if(!arr&&!calmo&&parado>120){alvoY+=0.006;alvoX+=(0.08-alvoX)*0.02}
+   giro.rotation.y+=(alvoY-giro.rotation.y)*0.12;giro.rotation.x+=(alvoX-giro.rotation.x)*0.12;
+   r.render(cena,cam);
+  }
+  requestAnimationFrame(quadro);
+ }
+ window.__radix3d={giro,r,cena,cam,quadro:()=>r.render(cena,cam),set:(y,x)=>{alvoY=y;alvoX=x;giro.rotation.set(x,y,0);parado=0}};
+})();
 </script>
 </body>
 </html>
