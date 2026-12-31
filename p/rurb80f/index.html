@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Succubus · Radix</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: ateliê apresentando uma peça de colecionador, caloroso e direto
+   IDEA: vitrine de estatueta, a peça girando sobre fundo branco
+   PICTURE: o próprio modelo 3D, grande, que o cliente gira com o dedo
+   COLOUR and TYPE: branco de vitrine, preto e o ouro da Radix; Cinzel nos títulos, Montserrat no texto
+   LAYOUT: título curto, vitrine 3D ocupando a tela, ficha da peça embaixo, contato no fim */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e0e0f);--ink:light-dark(#141414,#f1efe9);--mut:light-dark(#5d5a55,#b4afa6);--gold:#D3AE41;--line:light-dark(#e7e3da,#2a2826);--card:light-dark(#faf8f3,#171615)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Montserrat,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Cinzel,Georgia,serif;font-weight:700;line-height:1.05;text-wrap:balance;margin:0}
+.band{padding:clamp(20px,3.5vw,48px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+
+<style>
+.top{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-bottom:0}
+.brand{font-family:Cinzel,Georgia,serif;font-weight:700;letter-spacing:.02em;font-size:18px}
+.brand small{display:block;font:500 12px Montserrat,sans-serif;color:var(--mut);letter-spacing:0}
+.top h1{font-size:clamp(30px,4.4vw,48px);margin-top:14px;flex-basis:100%}
+.top p{margin:8px 0 0;color:var(--mut);max-width:62ch}
+.tag{display:inline-block;border:1px solid var(--gold);color:light-dark(#7a6216,var(--gold));border-radius:999px;padding:3px 12px;font-size:13px;font-weight:600}
+</style>
+<header class="band top wrap">
+  <div class="brand">RADIX <small>Ateliê</small></div>
+  <span class="tag">Apresentação 3D</span>
+  <h1>Succubus</h1>
+  <p>Gire, aproxime e veja de todos os lados. Embaixo dá para trocar as cores, acender o círculo e separar as peças.</p>
+</header>
+
+<style>
+.stage{position:relative;height:min(78vh,760px);min-height:380px;background:radial-gradient(ellipse 85% 75% at 50% 38%,#e4e4e6 0%,#bdbdc1 45%,#8e8e93 100%);border-block:1px solid var(--line)}
+#c{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+#c:active{cursor:grabbing}
+.load{position:absolute;inset:0;display:grid;place-items:center;color:#5d5a55;font-weight:500;background:radial-gradient(ellipse 85% 75% at 50% 38%,#e4e4e6 0%,#bdbdc1 45%,#8e8e93 100%);transition:opacity .4s}
+.load.ok{opacity:0;pointer-events:none}
+.bar{width:min(260px,70vw);height:4px;background:#eee;border-radius:4px;overflow:hidden;margin-top:10px}
+.bar i{display:block;height:100%;width:0;background:var(--gold)}
+.ctl{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);display:flex;gap:8px;flex-wrap:wrap;justify-content:center;width:max-content;max-width:calc(100% - 24px)}
+.ctl button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid #d9d4c8;background:#ffffffee;color:#141414;font:600 14px Montserrat,sans-serif;cursor:pointer;backdrop-filter:blur(6px)}
+.ctl button[aria-pressed=true]{background:#141414;color:#fff;border-color:#141414}
+.ctl button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.hint{position:absolute;top:12px;left:50%;transform:translateX(-50%);font-size:13px;color:#7b776f;background:#ffffffcc;padding:4px 12px;border-radius:999px;white-space:nowrap}
+.stage{overflow:hidden}
+.noite{position:absolute;inset:0;background:radial-gradient(ellipse 85% 75% at 50% 45%,#39353d 0%,#1b191e 55%,#0d0c0f 100%);opacity:0;transition:opacity .4s}
+.stage.escuro .noite{opacity:1}
+.stage.escuro .hint{background:#000000aa;color:#ddd}
+.ctl button[aria-pressed=true]{background:var(--gold);color:#17130a;border-color:var(--gold)}
+.cfg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:18px 28px}
+.cfg fieldset{border:0;margin:0;padding:0}
+.cfg legend{font:700 17px Cinzel,Georgia,serif;padding:0;margin-bottom:8px}
+.op{display:flex;flex-wrap:wrap;gap:8px}
+.op button{min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 14px Montserrat,sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.op i{width:18px;height:18px;border-radius:50%;border:1px solid #00000040;flex:none}
+.op button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#17130a}
+.op button:focus-visible,.env a:focus-visible,.env button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.env{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:24px}
+.env a,.env button{min-height:48px;display:inline-flex;align-items:center;padding:0 22px;border-radius:999px;font:600 15px Montserrat,sans-serif;cursor:pointer}
+.env a{background:var(--ink);color:var(--bg);text-decoration:none}
+.env button{background:none;border:1px solid var(--line);color:var(--ink)}
+header.band{padding-bottom:22px}
+@media(max-width:700px){.peca .stage{position:sticky;top:0;z-index:3;height:58vh;min-height:360px}}
+@media(max-width:560px){.ctl{gap:6px;bottom:10px}.ctl button{padding:0 12px;font-size:13px}}
+</style>
+<div class="peca">
+<section class="stage escuro" id="stage" aria-label="Visualizador 3D da peça">
+  <div class="noite"></div>
+  <canvas id="c"></canvas>
+  <div class="hint" id="hint">Arraste para girar · pinça ou roda para aproximar</div>
+  <div class="load" id="load"><div><span id="ltxt">Carregando a peça…</span><div class="bar"><i id="lbar"></i></div></div></div>
+  <div class="ctl">
+    <button id="bLed" aria-pressed="true">Luz da base</button>
+    <button id="bLuz" aria-pressed="false">Mover luz</button>
+    <button id="bSpin" aria-pressed="true">Girar sozinho</button>
+    <button id="bReset">Voltar à frente</button>
+  </div>
+</section>
+
+<section class="band wrap" aria-label="Personalizar a peça">
+  <div class="cfg"><fieldset><legend>Vista</legend><div class="op" data-k="vista"><button type="button" data-v="frente">Inteira</button><button type="button" data-v="costas">Costas</button><button type="button" data-v="rosto">Rosto</button><button type="button" data-v="asas">Asas</button><button type="button" data-v="base">Base</button><button type="button" data-v="cima">Círculo</button></div></fieldset><fieldset><legend>Luz do círculo</legend><div class="op" data-k="led"><button type="button" data-v="ambar"><i style="background:#ff8a1e"></i>Âmbar</button><button type="button" data-v="laranja"><i style="background:#ff4a0a"></i>Laranja</button><button type="button" data-v="vermelho"><i style="background:#ff1508"></i>Vermelho</button><button type="button" data-v="quente"><i style="background:#ffc98a"></i>Branco quente</button><button type="button" data-v="roxo"><i style="background:#8f3bff"></i>Roxo</button><button type="button" data-v="off"><i style="background:#8b8b8b"></i>Apagada</button></div></fieldset><fieldset><legend>Ambiente</legend><div class="op" data-k="amb"><button type="button" data-v="claro">Claro</button><button type="button" data-v="escuro">Escuro</button></div></fieldset><fieldset><legend>Cabelo</legend><div class="op" data-k="cabelo"><button type="button" data-v="ruivo"><i style="background:#961418"></i>Vermelho</button><button type="button" data-v="preto"><i style="background:#1c191c"></i>Preto</button><button type="button" data-v="platina"><i style="background:#d9d0bd"></i>Platinado</button><button type="button" data-v="roxo"><i style="background:#5b2a78"></i>Roxo</button></div></fieldset><fieldset><legend>Asas</legend><div class="op" data-k="asas"><button type="button" data-v="sangue"><i style="background:#7a1616"></i>Vermelho</button><button type="button" data-v="preta"><i style="background:#29262a"></i>Preto</button><button type="button" data-v="vinho"><i style="background:#4a1024"></i>Vinho</button><button type="button" data-v="roxa"><i style="background:#43215c"></i>Roxo</button></div></fieldset><fieldset><legend>Traje</legend><div class="op" data-k="traje"><button type="button" data-v="preto"><i style="background:#1d1b1f"></i>Preto</button><button type="button" data-v="vinho"><i style="background:#4a1220"></i>Vinho</button><button type="button" data-v="grafite"><i style="background:#4b4b52"></i>Grafite</button></div></fieldset><fieldset><legend>Peças</legend><div class="op" data-k="pecas"><button type="button" data-v="montada">Montada</button><button type="button" data-v="semasas">Sem as asas</button><button type="button" data-v="sembase">Sem a base</button><button type="button" data-v="abertas">Peças separadas</button></div></fieldset></div>
+  <div class="env"><a id="zap" href="https://wa.me/5548991460228">Enviar minha escolha no WhatsApp</a><button type="button" id="orig">Voltar às cores originais</button></div>
+</section>
+</div>
+
+<style>
+.ficha{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px}
+.it{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.it h2{font-size:17px;margin-bottom:6px}
+.it p{margin:0;color:var(--mut);font-size:15px}
+.it b{color:var(--ink);font-weight:600;white-space:nowrap}
+.nota{margin:18px 0 0;font-size:14px;color:var(--mut)}
+</style>
+<section class="band wrap" style="padding-top:0">
+  <div class="ficha">
+    <div class="it"><h2>Tamanho</h2><p>Cerca de <b>20,6 cm</b> de altura com a base e <b>23 cm</b> de uma asa à outra. A base tem <b>13,5 cm</b> de diâmetro.</p></div>
+    <div class="it"><h2>Acabamento</h2><p>Impressa em <b>PETG</b> e <b>pintada à mão</b>, com as cores que você escolher.</p></div>
+    <div class="it"><h2>Base iluminada</h2><p>O círculo das <b>fases da lua</b> acende por dentro, com LED, através de peças translúcidas encaixadas no tampo.</p></div>
+    <div class="it"><h2>Peças</h2><p>Corpo, <b>duas asas</b> e base são feitos em partes e montados com pinos internos.</p></div>
+  </div>
+  <p class="nota">Esta é uma apresentação do projeto. As cores e o brilho da luz são uma simulação e podem variar um pouco na peça pronta. O modelo está simplificado para abrir rápido no celular; a peça impressa tem o detalhe completo.</p>
+</section>
+
+<style>
+.foot{border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
+.foot a{color:var(--ink);font-weight:600;text-decoration-color:var(--gold);text-underline-offset:3px}
+.foot span{color:var(--mut);font-size:14px}
+</style>
+<footer class="band foot wrap">
+  <span>Radix Ateliê · Florianópolis, SC</span>
+  <span>WhatsApp <a href="https://wa.me/5548991460228">(48) 99146-0228</a> · Instagram <a href="https://instagram.com/radix.atelie">@radix.atelie</a></span>
+</footer>
+
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+
+const $=i=>document.getElementById(i),cv=$('c'),ltxt=$('ltxt'),lbar=$('lbar'),stage=$('stage');
+const COR={led:{ambar:0xff8a1e,laranja:0xff4a0a,vermelho:0xff1508,quente:0xffc98a,roxo:0x8f3bff},cabelo:{ruivo:0xa3161a,preto:0x1c191c,platina:0xd9d0bd,roxo:0x5b2a78},asas:{sangue:[0x861818,0x2a1b19],preta:[0x343036,0x141214],vinho:[0x56122a,0x24141a],roxa:[0x4e266b,0x1f1626]},traje:{preto:0x1d1b1f,vinho:0x4a1220,grafite:0x4b4b52}};
+const RABO={sangue:0x521214,preta:0x232024,vinho:0x3c0f1e,roxa:0x361a4a};
+const PAD={vista:'frente',led:'ambar',amb:'escuro',cabelo:'ruivo',asas:'sangue',traje:'preto',pecas:'montada'},E={...PAD};
+const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
+R.setPixelRatio(Math.min(devicePixelRatio,2));R.toneMapping=THREE.ACESFilmicToneMapping;R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
+const S=new THREE.Scene(),cam=new THREE.PerspectiveCamera(28,1,5,3000);
+const pm=new THREE.PMREMGenerator(R),env=pm.fromScene(new RoomEnvironment(),.04).texture;S.environment=env;
+const ctl=new OrbitControls(cam,cv);ctl.enableDamping=true;ctl.autoRotate=true;ctl.autoRotateSpeed=1.1;ctl.minDistance=45;ctl.maxDistance=1100;ctl.maxPolarAngle=Math.PI*.62;
+const W=new THREE.Group();W.rotation.x=-Math.PI/2;S.add(W);           /* modelo em mm, Z para cima */
+const key=new THREE.DirectionalLight(0xffffff,2.4);key.castShadow=true;key.shadow.mapSize.set(2048,2048);Object.assign(key.shadow.camera,{left:-135,right:135,top:135,bottom:-135,near:50,far:900});key.shadow.bias=-.0006;key.shadow.normalBias=.35;S.add(key,key.target);key.target.position.set(0,75,0);
+const rim=new THREE.DirectionalLight(0xdfe6ff,1);rim.position.set(260,180,-320);S.add(rim);
+const pts=[[0,-4,26],[-38,-34,22],[38,-34,22],[0,40,22]].map((p,i)=>{const l=new THREE.PointLight(0xffffff,0,190,1.35);l.position.set(...p);W.add(l);return l});
+const lamp=new THREE.Mesh(new THREE.SphereGeometry(6,24,16),new THREE.MeshBasicMaterial({color:0xffe9a8}));lamp.visible=false;S.add(lamp);
+let lAz=-.55,lEl=.8;const lR=330;
+function placeLight(){lEl=Math.min(1.45,Math.max(.05,lEl));key.position.set(Math.sin(lAz)*Math.cos(lEl),Math.sin(lEl),Math.cos(lAz)*Math.cos(lEl)).multiplyScalar(lR).add(key.target.position);lamp.position.copy(key.position).sub(key.target.position).multiplyScalar(.45).add(key.target.position)}
+placeLight();
+const chao=new THREE.Mesh(new THREE.CircleGeometry(230,64),new THREE.ShadowMaterial({opacity:.28}));chao.rotation.x=-Math.PI/2;chao.position.y=-24.3;chao.receiveShadow=true;S.add(chao);
+const M={},mat=(o={})=>new THREE.MeshStandardMaterial({vertexColors:true,roughness:.7,metalness:0,envMapIntensity:.55,...o});
+const MT={traje:mat({roughness:.52}),rabo:mat({roughness:.55}),bota:mat({color:0x17161a,roughness:.34}),cabelo:mat({roughness:.5}),chifre:mat({color:0x3a2726,roughness:.55}),coleira:mat({color:0x131216,roughness:.4}),garra:mat({color:0x151316,roughness:.35}),pele:mat({color:0xe9b498,roughness:.62}),rosto:mat({roughness:.6}),asa_1:mat({side:THREE.DoubleSide}),asa_2:mat({side:THREE.DoubleSide}),base:new THREE.MeshPhysicalMaterial({vertexColors:true,color:0x0b0b0d,roughness:.8,specularIntensity:.35,envMapIntensity:.55}),tampa:mat({color:0xdedbd4}),pino_pe:mat({color:0xc9c4bb}),luz:new THREE.MeshBasicMaterial({color:0x9a9a98,toneMapped:false})};
+const CORPO=['traje','rabo','bota','cabelo','chifre','coleira','garra','pele','rosto'];
+let halo;
+async function baixar(){const r=await fetch('modelo.bin');if(!r.ok)throw 0;const tot=+r.headers.get('Content-Length')||0,rd=r.body.getReader(),p=[];let n=0;for(;;){const {done,value}=await rd.read();if(done)break;p.push(value);n+=value.length;lbar.style.width=tot?(100*n/tot).toFixed(0)+'%':'60%';ltxt.textContent='Carregando a peça… '+(n/1e6).toFixed(1).replace('.',',')+' MB'}
+ let b=new Blob(p);const h=new Uint8Array(await b.slice(0,2).arrayBuffer());if(h[0]===31&&h[1]===139)b=await new Response(b.stream().pipeThrough(new DecompressionStream('gzip'))).blob();return b.arrayBuffer()}
+function montar(ab){const hn=new Uint32Array(ab,0,1)[0],H=JSON.parse(new TextDecoder().decode(new Uint8Array(ab,4,hn))),B=4+hn;
+ for(const p of H){const g=new THREE.BufferGeometry();let o=B+p.o;const q=new Uint16Array(ab,o,p.nv*4);o+=p.nv*8;const n=new Int8Array(ab,o,p.nv*4);o+=p.nv*4;const f=new Uint32Array(ab,o,p.nf*3);o+=p.nf*12;const x=new Uint8Array(ab,o,p.nv*p.k),v=new Float32Array(p.nv*3),c=new Float32Array(p.nv*3),nn=new Float32Array(p.nv*3),k=new THREE.Color();
+  for(let i=0;i<p.nv;i++){for(let a=0;a<3;a++){v[i*3+a]=p.lo[a]+q[i*4+a]/65535*(p.hi[a]-p.lo[a]);nn[i*3+a]=n[i*4+a]/127}
+   const ao=x[i*p.k+p.k-1]/255*1.1;if(p.n==='rosto'){k.setRGB(x[i*4]/255,x[i*4+1]/255,x[i*4+2]/255,THREE.SRGBColorSpace);const w=.82+.18*Math.min(1,ao);c.set([k.r*w,k.g*w,k.b*w],i*3)}else c.set([ao,ao,ao],i*3)}
+  g.setAttribute('position',new THREE.BufferAttribute(v,3));g.setAttribute('normal',new THREE.BufferAttribute(nn,3));g.setAttribute('color',new THREE.BufferAttribute(c,3));g.setIndex(new THREE.BufferAttribute(f,1));
+  const m=new THREE.Mesh(g,MT[p.n]);m.castShadow=p.n!=='luz';m.receiveShadow=p.n!=='luz';if(p.k===2)m.userData.x=x;W.add(M[p.n]=m)}
+ const tx=new THREE.TextureLoader().load('brilho.jpg');halo=new THREE.Mesh(new THREE.PlaneGeometry(170,170),new THREE.MeshBasicMaterial({map:tx,transparent:true,depthWrite:false,toneMapped:false,blending:THREE.CustomBlending,blendEquation:THREE.AddEquation,blendSrc:THREE.OneFactor,blendDst:THREE.OneFactor,blendSrcAlpha:THREE.ZeroFactor,blendDstAlpha:THREE.OneFactor}));halo.position.z=.4;W.add(halo)}
+const alvo={},pos={};let voa=null;
+function camera(v,ja){const V={frente:[[-.28,.17,1],[0,74,0],560],costas:[[.35,.2,-1],[0,74,0],560],rosto:[[-.62,.06,1],[-9,145,0],112],asas:[[-.75,.35,-1],[0,108,-14],440],base:[[-.35,.42,1],[0,-4,0],300],cima:[[0,1,.02],[0,0,0],330]}[v],est=E.pecas==='abertas'&&v!=='rosto'&&v!=='cima';const t=new THREE.Vector3(...V[1]);let d=V[2]*(est?1.42:1);const r=cam.aspect;if(v!=='rosto'){if(r<1.15)d*=1.15/r*(v==='cima'||v==='base'?.72:.92)}else if(r<.8)d*=1.15;if(d>1080)d=1080;
+ const p=new THREE.Vector3(...V[0]).normalize().multiplyScalar(d).add(t);if(ja||matchMedia('(prefers-reduced-motion: reduce)').matches){cam.position.copy(p);ctl.target.copy(t);ctl.update();voa=null}else voa={p0:cam.position.clone(),t0:ctl.target.clone(),p,t,s:performance.now()}}
+function pintarAsas(){const [a,b]=COR.asas[E.asas].map(x=>new THREE.Color(x));for(const n of['asa_1','asa_2']){const m=M[n],x=m.userData.x,c=m.geometry.attributes.color;for(let i=0;i<c.count;i++){const u=x[i*2]/255,w=x[i*2+1]/255*1.1;c.array[i*3]=(b.r+(a.r-b.r)*u)*w;c.array[i*3+1]=(b.g+(a.g-b.g)*u)*w;c.array[i*3+2]=(b.b+(a.b-b.b)*u)*w}c.needsUpdate=true}MT.rabo.color.set(RABO[E.asas])}
+function aplicar(k){const on=E.led!=='off',esc=E.amb==='escuro';
+ stage.classList.toggle('escuro',esc);const L=new THREE.Color(COR.led[on?E.led:'ambar']);
+ key.intensity=esc?1.35:2.1;rim.intensity=esc?1.3:.9;for(const n in MT)if('envMapIntensity' in MT[n])MT[n].envMapIntensity=esc?.4:.85;
+ R.toneMappingExposure=esc?1.05:.98;pts.forEach(p=>{p.color.copy(L);p.intensity=on?(esc?520:200):0});
+ if(on)MT.luz.color.copy(L).lerp(new THREE.Color(E.led==='roxo'?0xe9d8ff:0xfff2c8),E.led==='quente'?.45:.3);else MT.luz.color.set(esc?0x77787a:0xb9bab8);
+ if(halo){halo.material.color.copy(L).multiplyScalar(on?(esc?.4:.16):0)}
+ MT.cabelo.color.set(COR.cabelo[E.cabelo]);MT.traje.color.set(COR.traje[E.traje]);if(M.asa_1&&(!k||k==='asas'))pintarAsas();
+ const ab=E.pecas==='abertas',sa=E.pecas==='semasas',sb=E.pecas==='sembase';
+ for(const n in M){alvo[n]=[0,0,0]}if(ab){for(const n of CORPO)alvo[n]=[0,0,26];alvo.asa_1=[34,29,26];alvo.asa_2=[-34,29,26];alvo.luz=[0,0,11];alvo.pino_pe=[0,0,-46];alvo.tampa=[0,0,-34]}
+ for(const n in M)M[n].visible=true;if(M.asa_1){M.asa_1.visible=M.asa_2.visible=!sa;for(const n of['base','luz','tampa','pino_pe'])M[n].visible=!sb;M.pino_pe.visible=ab;halo.visible=on&&!sb}
+ if(sb)pts.forEach(p=>p.intensity=0);chao.position.y=sb?-.2:ab?-70:-24.3;
+ document.querySelectorAll('.op').forEach(o=>o.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===E[o.dataset.k])));$('bLed').setAttribute('aria-pressed',on);
+ const nm=q=>document.querySelector(`.op[data-k=${q}] [data-v=${E[q]}]`).textContent.trim();
+ $('zap').href='https://wa.me/5548991460228?text='+encodeURIComponent(`Oi! Vi a Succubus em 3D e gostei desta versão:\n• Cabelo: ${nm('cabelo')}\n• Asas: ${nm('asas')}\n• Traje: ${nm('traje')}\n• Luz do círculo: ${nm('led')}`)}
+let ultLed='ambar';
+document.querySelectorAll('.op').forEach(o=>o.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=o.dataset.k;E[k]=b.dataset.v;if(k==='led'&&E.led!=='off')ultLed=E.led;aplicar(k);if(k==='vista'||k==='pecas'){if(k==='vista')parar();camera(E.vista)}}));
+$('bLed').onclick=()=>{E.led=E.led==='off'?ultLed:'off';aplicar('led')};
+$('orig').onclick=()=>{for(const k of['led','amb','cabelo','asas','traje'])E[k]=PAD[k];aplicar()};
+const bS=$('bSpin'),parar=()=>{ctl.autoRotate=false;bS.setAttribute('aria-pressed',false)};
+bS.onclick=()=>{ctl.autoRotate=!ctl.autoRotate;bS.setAttribute('aria-pressed',ctl.autoRotate)};
+$('bReset').onclick=()=>{E.vista='frente';aplicar('vista');camera('frente')};
+const bL=$('bLuz'),hint=$('hint');let mv=false,dr=null;
+bL.onclick=()=>{mv=!mv;bL.setAttribute('aria-pressed',mv);ctl.enabled=!mv;lamp.visible=mv;if(mv)parar();hint.textContent=mv?'Arraste para mover a luz':'Arraste para girar · pinça ou roda para aproximar'};
+cv.addEventListener('pointerdown',e=>{voa=null;if(mv){dr=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)}else parar()});
+cv.addEventListener('pointermove',e=>{if(!mv||!dr)return;lAz+=(e.clientX-dr[0])*.01;lEl-=(e.clientY-dr[1])*.008;dr=[e.clientX,e.clientY];placeLight()});
+for(const n of['pointerup','pointercancel'])cv.addEventListener(n,()=>dr=null);
+let pri=true;function size(){const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();if(pri){camera('frente',true);pri=false}}
+new ResizeObserver(size).observe(cv);size();
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)parar();
+(function loop(t){requestAnimationFrame(loop);if(voa){const u=Math.min(1,(performance.now()-voa.s)/800),e=u*u*(3-2*u);cam.position.lerpVectors(voa.p0,voa.p,e);ctl.target.lerpVectors(voa.t0,voa.t,e);if(u>=1)voa=null}
+ for(const n in M){const a=alvo[n],p=M[n].position;if(a){p.x+=(a[0]-p.x)*.14;p.y+=(a[1]-p.y)*.14;p.z+=(a[2]-p.z)*.14}}if(halo&&M.luz){halo.position.z=M.luz.position.z+.4;pts.forEach(q=>q.position.z=24+M.luz.position.z)}
+ ctl.update();R.render(S,cam)})();
+baixar().then(b=>{montar(b);aplicar();$('load').classList.add('ok');window.__ok=1}).catch(e=>{console.error(e);ltxt.textContent='Não foi possível carregar a peça. Atualize a página.'});
+</script>
+</body>
+</html>
